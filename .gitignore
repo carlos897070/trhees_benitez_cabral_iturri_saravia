@@ -1,0 +1,20 @@
+# Archivos compilados de Java
+
+.class
+# Eclipse
+
+bin/
+
+.settings/
+
+
+# Visual Studio Code
+
+.vscode/
+
+
+# Archivos temporales del sistema
+
+.DS_Store
+
+Thumbs.db
