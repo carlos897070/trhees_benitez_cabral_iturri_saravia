@@ -1,10 +1,12 @@
-package threes_benitez_cabral_iturri_saravia;
+package view;
 
 import java.awt.EventQueue;
 
 import javax.swing.JFrame;
+import javax.swing.UIManager;
+import javax.swing.JButton;
 
-public class View {
+public class PrincipalWindow {
 
 	private JFrame frame;
 
@@ -12,10 +14,18 @@ public class View {
 	 * Launch the application.
 	 */
 	public static void main(String[] args) {
+		
+		// Apariencia del sistema para la app
+		try
+		{
+			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+		}
+		catch(Exception e) {}
+		
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					View window = new View();
+					PrincipalWindow window = new PrincipalWindow();
 					window.frame.setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
@@ -27,7 +37,7 @@ public class View {
 	/**
 	 * Create the application.
 	 */
-	public View() {
+	public PrincipalWindow() {
 		initialize();
 	}
 
@@ -41,6 +51,6 @@ public class View {
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setLocationRelativeTo(null);
 		frame.setResizable(false);
+		frame.getContentPane().setLayout(null);
 	}
-
 }
