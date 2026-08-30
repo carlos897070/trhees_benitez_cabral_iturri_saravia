@@ -75,7 +75,6 @@ public class Tablero {
 	
 	public void desplazarDerecha(int[] arr)
 	{
-		int aux = 0;
 		
 		for(int k = arr.length-2; k >= 0; k--)
 		{
@@ -84,6 +83,23 @@ public class Tablero {
 				arr[k+1] = arr[k];
 				arr[k] = 0;
 				
+			}
+			if(arr[k] == 1 && arr[k+1] == 2)
+			{
+				arr[k+1] = arr[k] + arr[k+1];
+				arr[k] = 0;
+			}
+			
+			if(arr[k] == 2 && arr[k+1] == 1)
+			{
+				arr[k+1] = arr[k] + arr[k+1];
+				arr[k] = 0;
+			}
+			
+			if( (arr[k] == arr[k+1]) && arr[k]%3 == 0 && arr[k+1]%3 == 0 )
+			{
+				arr[k+1] = arr[k] + arr[k+1];
+				arr[k] = 0;
 			}
 		}
 	}
