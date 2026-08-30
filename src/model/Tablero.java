@@ -73,7 +73,27 @@ public class Tablero {
 	    return tab[fila][columna] == 0;
 	}
 	
-	public void desplazarDerecha(int[] arr)
+	private int[] obtenerColumna(int columna)
+	{
+	    int[] arr = new int[tab.length];
+
+	    for(int fila = 0; fila < tab.length; fila++)
+	    {
+	        arr[fila] = tab[fila][columna];
+	    }
+
+	    return arr;
+	}
+	
+	private void guardarColumna(int columna, int[] arr)
+	{
+	    for(int fila = 0; fila < tab.length; fila++)
+	    {
+	        tab[fila][columna] = arr[fila];
+	    }
+	}
+	
+	private void desplazarDerecha(int[] arr)
 	{
 		
 		for(int k = arr.length-2; k >= 0; k--)
@@ -101,6 +121,76 @@ public class Tablero {
 				arr[k+1] = arr[k] + arr[k+1];
 				arr[k] = 0;
 			}
+		}
+	}
+	
+	private void desplazarIzquierda(int[] arr)
+	{
+		
+		for(int k = 1; k < arr.length; k++)
+		{
+			if(arr[k-1] == 0) {
+				
+				arr[k-1] = arr[k];
+				arr[k] = 0;
+				
+			}
+			
+			if(arr[k] == 1 && arr[k-1] == 2)
+			{
+				arr[k-1] = arr[k] + arr[k-1];
+				arr[k] = 0;
+			}
+			
+			if(arr[k] == 2 && arr[k-1] == 1)
+			{
+				arr[k-1] = arr[k] + arr[k-1];
+				arr[k] = 0;
+			}
+			
+			if( (arr[k] == arr[k-1]) && arr[k]%3 == 0 && arr[k-1]%3 == 0 )
+			{
+				arr[k-1] = arr[k] + arr[k-1];
+				arr[k] = 0;
+			}
+		}
+	}
+	
+	public void moverDerecha() {
+		
+		for(int k = 0; k < tab.length; k++)
+		{
+			desplazarDerecha(tab[k]);
+		}
+	}
+	
+	public void moverIzquierda() {
+		
+		for(int k = 0; k < tab.length; k++)
+		{
+			desplazarIzquierda(tab[k]);
+		}
+	}
+	
+	public void moverAbajo()
+	{
+		for(int k = 0; k < tab.length; k++)
+		{
+			int[] columna = obtenerColumna(k);
+			desplazarDerecha(columna);
+			guardarColumna(k, columna);
+			
+		}
+	}
+	
+	public void moverArriba()
+	{
+		for(int k = 0; k < tab.length; k++)
+		{
+			int[] columna = obtenerColumna(k);
+			desplazarIzquierda(columna);
+			guardarColumna(k, columna);
+			
 		}
 	}
 	
