@@ -198,4 +198,8 @@ public class Tablero {
 	{
 		return tab[n];
 	}
+	
+	public int getTamanioTablero(){
+		return tab.length;
+	}
 }
