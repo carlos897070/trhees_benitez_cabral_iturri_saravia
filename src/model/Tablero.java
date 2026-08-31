@@ -93,74 +93,56 @@ public class Tablero {
 	    }
 	}
 	
-	private void desplazarDerecha(int[] arr)
-	{
-		
-		for(int k = arr.length-2; k >= 0; k--)
-		{
-			if(arr[k+1] == 0) {
-				
-				arr[k+1] = arr[k];
-				arr[k] = 0;
-				
-			}
-			if(arr[k] == 1 && arr[k+1] == 2)
-			{
-				arr[k+1] = arr[k] + arr[k+1];
-				arr[k] = 0;
-			}
-			
-			if(arr[k] == 2 && arr[k+1] == 1)
-			{
-				arr[k+1] = arr[k] + arr[k+1];
-				arr[k] = 0;
-			}
-			
-			if( (arr[k] == arr[k+1]) && arr[k]%3 == 0 && arr[k+1]%3 == 0 )
-			{
-				arr[k+1] = arr[k] + arr[k+1];
-				arr[k] = 0;
-			}
-		}
-	}
-	
-	private void desplazarIzquierda(int[] arr)
-	{
-		
-		for(int k = 1; k < arr.length; k++)
-		{
-			if(arr[k-1] == 0) {
-				
-				arr[k-1] = arr[k];
-				arr[k] = 0;
-				
-			}
-			
-			if(arr[k] == 1 && arr[k-1] == 2)
-			{
-				arr[k-1] = arr[k] + arr[k-1];
-				arr[k] = 0;
-			}
-			
-			if(arr[k] == 2 && arr[k-1] == 1)
-			{
-				arr[k-1] = arr[k] + arr[k-1];
-				arr[k] = 0;
-			}
-			
-			if( (arr[k] == arr[k-1]) && arr[k]%3 == 0 && arr[k-1]%3 == 0 )
-			{
-				arr[k-1] = arr[k] + arr[k-1];
-				arr[k] = 0;
-			}
-		}
+	private void desplazar(int[] arr, Direccion direccion) {
+
+	    int inicio;
+	    int fin;
+	    int paso;
+
+	    if (direccion == Direccion.DERECHA) {
+	        inicio = arr.length - 2;
+	        fin = -1;
+	        paso = -1;
+	    } else {
+	        inicio = 1;
+	        fin = arr.length;
+	        paso = 1;
+	    }
+
+	    for (int k = inicio; k != fin; k += paso) {
+
+	        int vecino = k + paso;
+
+	        if (arr[vecino] == 0) {
+	            arr[vecino] = arr[k];
+	            arr[k] = 0;
+	        }
+
+	        if (arr[k] == 1 && arr[vecino] == 2) {
+	            arr[vecino] = arr[k] + arr[vecino];
+	            arr[k] = 0;
+	        }
+
+	        if (arr[k] == 2 && arr[vecino] == 1) {
+	            arr[vecino] = arr[k] + arr[vecino];
+	            arr[k] = 0;
+	        }
+
+	        if (arr[k] == arr[vecino] &&
+	            arr[k] % 3 == 0 &&
+	            arr[vecino] % 3 == 0) {
+
+	            arr[vecino] = arr[k] + arr[vecino];
+	            arr[k] = 0;
+	        }
+	    }
 	}
 	
 	public void moverDerecha() {
 		
 		for(int k = 0; k < tab.length; k++)
 		{
-			desplazarDerecha(tab[k]);
+			desplazar(tab[k], Direccion.DERECHA);
 		}
 	}
 	
@@ -168,7 +150,7 @@ public class Tablero {
 		
 		for(int k = 0; k < tab.length; k++)
 		{
-			desplazarIzquierda(tab[k]);
+			desplazar(tab[k], Direccion.IZQUIERDA);
 		}
 	}
 	
@@ -177,7 +159,7 @@ public class Tablero {
 		for(int k = 0; k < tab.length; k++)
 		{
 			int[] columna = obtenerColumna(k);
-			desplazarDerecha(columna);
+			desplazar(columna, Direccion.DERECHA);
 			guardarColumna(k, columna);
 			
 		}
@@ -188,7 +170,7 @@ public class Tablero {
 		for(int k = 0; k < tab.length; k++)
 		{
 			int[] columna = obtenerColumna(k);
-			desplazarIzquierda(columna);
+			desplazar(columna, Direccion.IZQUIERDA);
 			guardarColumna(k, columna);
 			
 		}
@@ -197,6 +179,11 @@ public class Tablero {
 	public int[] obtenerFila(int n)
 	{
 		return tab[n];
+	}
+	
+	private enum Direccion {
+	    IZQUIERDA,
+	    DERECHA
 	}
 	
 	public int getTamanioTablero(){

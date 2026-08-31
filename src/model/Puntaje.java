@@ -27,7 +27,7 @@ public class Puntaje {
 		
 		if (ficha < 0) return 0;
 		
-		return (int) (3 * Math.pow(3, Math.log(ficha / 3) / Math.log(2)));
+		return (int) Math.pow(3, (Math.log(ficha / 3) / Math.log(2)) + 1);
 	}
 	
 	public void imprimir() {
