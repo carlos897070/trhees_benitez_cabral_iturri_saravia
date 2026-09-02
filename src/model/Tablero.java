@@ -325,6 +325,15 @@ public class Tablero {
 				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
                     return false;
                 }
+
+				//verifico vecino de izquierda(quiero dejar en claro que no soy de izquierda dea)
+
+				if (j - 1 >= 0 && puedenCombinarse(actual, tablero[i][j-1])) return false;
+
+
+				//verifico vecino de arriba (tira para arriba)
+				if (i - 1 >= 0 && puedenCombinarse(actual, tablero[i-1][j])) return false;
+				
 				
 				//Aca verifico el vecino de abajo
                 if (i + 1 < FILAS && puedenCombinarse(actual, tablero[i + 1][j])) {
