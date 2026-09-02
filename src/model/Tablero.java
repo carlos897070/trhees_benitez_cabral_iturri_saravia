@@ -98,20 +98,24 @@ public class Tablero {
 	    int inicio;
 	    int fin;
 	    int paso;
+	    int sentido;
 
 	    if (direccion == Direccion.DERECHA) {
 	        inicio = arr.length - 2;
 	        fin = -1;
 	        paso = -1;
+	        sentido = 1;
+	        
 	    } else {
 	        inicio = 1;
 	        fin = arr.length;
 	        paso = 1;
+	        sentido = -1;
 	    }
 
 	    for (int k = inicio; k != fin; k += paso) {
 
-	        int vecino = k + paso;
+	        int vecino = k + sentido;
 
 	        if (arr[vecino] == 0) {
 	            arr[vecino] = arr[k];
