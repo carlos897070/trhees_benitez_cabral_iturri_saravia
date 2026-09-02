@@ -36,8 +36,8 @@ public class Pruebas {
         // --- CASO 3: Combinación vertical de 6 y 6 en el borde superior ---
         System.out.println("=== CASO 3: Hay dos 6 verticales arriba para juntar ===");
         int[][] matriz3 = {
-            {2, 2, 2, 2},
-            {2, 2, 2, 2},
+            {2, 3, 2, 2},
+            {2, 3, 2, 2},
             {2, 2, 6, 2},
             {2, 2, 6, 2}
         };
