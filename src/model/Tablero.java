@@ -289,4 +289,45 @@ public class Tablero {
 			}
 		}
 	}
+
+	// Verifica si existen combinaciones validas entre dos fichas vecinas
+    private boolean puedenCombinarse(int ficha1, int ficha2) {
+        if ((ficha1 == 1 && ficha2 == 2) || (ficha1 == 2 && ficha2 == 1)) {
+            return true;
+        }
+        if (ficha1 >= 3 && ficha1 == ficha2) {
+            return true;
+        }
+        return false;
+    }
+
+	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
+    public boolean esGameOver() {
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                if (tab[i][j] == 0) {
+                    return false;
+                }
+            }
+        }
+
+		//Si el tablero esta lleno, verifico movimientos horizontales y verticales
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                int actual = tab[i][j];
+
+                //Aca verifico el vecino de la derechinha
+				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tab[i][j + 1])) {
+                    return false;
+                }
+				
+				//Aca verifico el vecino de abajo
+                if (i + 1 < FILAS && puedenCombinarse(actual, tab[i + 1][j])) {
+                    return false;
+                }
+            }
+        }
+		//Si no hay ceros ni nada, entonces es game over
+        return true;
+    }
 }
