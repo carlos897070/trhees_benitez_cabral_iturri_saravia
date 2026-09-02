@@ -10,6 +10,7 @@ public class Tablero {
 	
 	
 	private int[][] tab;
+	Random random = new Random();
 	
 	public Tablero()
 	{
@@ -19,7 +20,7 @@ public class Tablero {
 	
 	public void iniciarTablero()
 	{
-	    Random random = new Random();
+	    
 	    int k = 0;
 
 	    while(k < cantidadDeFichasIniciales)
@@ -93,12 +94,13 @@ public class Tablero {
 	    }
 	}
 	
-	private void desplazar(int[] arr, Direccion direccion) {
+	private boolean desplazar(int[] arr, Direccion direccion) {
 
 	    int inicio;
 	    int fin;
 	    int paso;
 	    int sentido;
+	    int desplazamientos = 0;
 
 	    if (direccion == Direccion.DERECHA) {
 	        inicio = arr.length - 2;
@@ -117,37 +119,53 @@ public class Tablero {
 
 	        int vecino = k + sentido;
 
-	        if (arr[vecino] == 0) {
+	        if (arr[k] != 0 && arr[vecino] == 0) {
 	            arr[vecino] = arr[k];
 	            arr[k] = 0;
+	            desplazamientos++;
 	        }
 
 	        if (arr[k] == 1 && arr[vecino] == 2) {
 	            arr[vecino] = arr[k] + arr[vecino];
 	            arr[k] = 0;
+	            desplazamientos++;
 	        }
 
 	        if (arr[k] == 2 && arr[vecino] == 1) {
 	            arr[vecino] = arr[k] + arr[vecino];
 	            arr[k] = 0;
+	            desplazamientos++;
 	        }
 
-	        if (arr[k] == arr[vecino] &&
+	        if (arr[k] != 0 && arr[k] == arr[vecino] &&
 	            arr[k] % 3 == 0 &&
 	            arr[vecino] % 3 == 0) {
 
 	            arr[vecino] = arr[k] + arr[vecino];
 	            arr[k] = 0;
+	            desplazamientos++;
 	        }
 	    }
+	    
+	    return desplazamientos > 0;
 	}
 	
-	public void moverDerecha() {
-		
-		for(int k = 0; k < tab.length; k++)
-		{
-			desplazar(tab[k], Direccion.DERECHA);
-		}
+	public boolean moverDerecha() {
+
+	    boolean seMovio = false;
+
+	    for(int k = 0; k < tab.length; k++) {
+
+	        if(desplazar(tab[k], Direccion.DERECHA))
+	        {
+	        	
+	            seMovio = true;
+	            
+	        }
+	    }
+	    generarFicha(Direccion.DERECHA);
+
+	    return seMovio;
 	}
 	
 	public void moverIzquierda() {
@@ -192,5 +210,33 @@ public class Tablero {
 	
 	public int getTamanioTablero(){
 		return tab.length;
+	}
+	
+	public void generarFicha(Direccion direccion)
+	{
+		if(direccion == Direccion.DERECHA)
+		{
+			int fichaRandom = random.nextInt(2) + 1;
+			int[] columna = obtenerColumna(0);
+			guardarFicha(columna, fichaRandom);
+			guardarColumna(0, columna);
+			
+		}
+	}
+	
+	private void guardarFicha(int[] arr, int ficha)
+	{
+		boolean seGuardo = false;
+		int k = 0;
+		
+		while(k < arr.length && !seGuardo)
+		{
+			if(arr[k] == 0)
+			{
+				arr[k] = ficha;
+				seGuardo = true;
+			}
+			k++;
+		}
 	}
 }

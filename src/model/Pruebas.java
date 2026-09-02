@@ -14,22 +14,23 @@ public class Pruebas {
 		System.out.println();
 		
 		
-		t.moverDerecha();
+		System.out.println(t.moverDerecha());
 		puntaje.calcularPuntaje(t);
 		t.imprimir();
 		puntaje.imprimir();
 		
 		System.out.println();
-		t.moverDerecha();
+		System.out.println(t.moverDerecha());
 		puntaje.calcularPuntaje(t);
 		t.imprimir();
 		puntaje.imprimir();
 		
 		System.out.println();
-		t.moverDerecha();
+		System.out.println(t.moverDerecha());
 		puntaje.calcularPuntaje(t);
 		t.imprimir();
 		puntaje.imprimir();
+		System.out.println(t.moverDerecha());
 	}
 
 }
