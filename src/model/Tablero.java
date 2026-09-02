@@ -163,8 +163,12 @@ public class Tablero {
 	            
 	        }
 	    }
-	    generarFicha(Direccion.DERECHA);
-
+	    
+	    if(seMovio)
+	    {
+	    	generarFicha(Direccion.DERECHA);
+	    }
+	    
 	    return seMovio;
 	}
 	
@@ -231,9 +235,11 @@ public class Tablero {
 		
 		while(k < arr.length && !seGuardo)
 		{
-			if(arr[k] == 0)
+			int posicionRandom = random.nextInt(arr.length);
+			
+			if(arr[posicionRandom] == 0)
 			{
-				arr[k] = ficha;
+				arr[posicionRandom] = ficha;
 				seGuardo = true;
 			}
 			k++;
