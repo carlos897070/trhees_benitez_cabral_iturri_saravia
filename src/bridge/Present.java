@@ -1,19 +1,20 @@
-package presenter;
+package bridge;
+
 import model.Puntaje;
 import model.Tablero;
 
-public class Controler {
+public class Present {
 
     private Tablero tablero;
     private Observador vista;
 
-    public Controler(Tablero tablero, Observador vista) {
+    public Present(Tablero tablero, Observador vista) {
         this.tablero = tablero;
         this.vista = vista;
     }
 
     // Procesa el movimiento generado por pulsar una tecla en la vista. 
-    // y la direccion seria:  0: Arriba, 1: Abajo, 2: Izquierda, 3: Derecha
+    // Dirección: 0: Arriba, 1: Abajo, 2: Izquierda, 3: Derecha
     public void procesarMovimiento(int direccion) {
         boolean seMovio = false;
 
@@ -32,18 +33,18 @@ public class Controler {
                 seMovio = tablero.moverDerecha();
                 break;
             default:
-                return; // Si entra un valor que nada que ver, no hace nada
+                return; // Si entra un valor inválido, no hace nada
         }
 
-        // Si hubo movimiento, redibujamos la vista y me fijo si termino la partida
+        // Si hubo movimiento, redibujamos la vista y revisamos si terminó la partida
         if (seMovio) {
             if (vista != null) {
                 vista.actualizarInterfaz();
             }
 
-            // Me fijo si ya es el fin de juego, osea sin espacios y sin movimientos posibles
+            // Verificamos si es fin de juego (sin espacios y sin movimientos posibles)
             if (tablero.esGameOver()) {
-                Puntaje p = new Puntaje(); // Calculo el puntaje final consumiendo la clase Puntaje
+                Puntaje p = new Puntaje();
                 p.calcularPuntaje(tablero);
                 int puntajeFinal = p.getPuntos();
 
