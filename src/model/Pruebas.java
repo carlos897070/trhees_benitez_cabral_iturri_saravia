@@ -16,6 +16,8 @@ public class Pruebas {
         cargarMatriz(tablero, matriz1);
         tablero.imprimir();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque el 1 y el 2 de arriba se combinan): " + tablero.esGameOver());
+        int[] jugada = tablero.obtenerJugadaSugerida();
+        System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
 
 
@@ -30,20 +32,24 @@ public class Pruebas {
         cargarMatriz(tablero, matriz2);
         tablero.imprimir();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 3 de arriba se combinan): " + tablero.esGameOver());
+        jugada = tablero.obtenerJugadaSugerida();
+        System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
 
 
         // --- CASO 3: Combinación vertical de 6 y 6 en el borde superior ---
         System.out.println("=== CASO 3: Hay dos 6 verticales arriba para juntar ===");
         int[][] matriz3 = {
-            {2, 2, 2, 2},
-            {2, 2, 2, 2},
+            {2, 3, 2, 2},
+            {2, 3, 2, 2},
             {2, 2, 6, 2},
             {2, 2, 6, 2}
         };
         cargarMatriz(tablero, matriz3);
         tablero.imprimir();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 6 de arriba se combinan): " + tablero.esGameOver());
+        jugada = tablero.obtenerJugadaSugerida();
+        System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
 
 
@@ -58,6 +64,8 @@ public class Pruebas {
         cargarMatriz(tablero, matriz4);
         tablero.imprimir();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 12 de arriba se combinan): " + tablero.esGameOver());
+        jugada = tablero.obtenerJugadaSugerida();
+        System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
 
 

@@ -33,4 +33,8 @@ public class Puntaje {
 	public void imprimir() {
 		System.out.println("Puntaje: " + this.puntos);
 	}
+
+	public int getPuntos() {
+        return this.puntos;
+    }
 }

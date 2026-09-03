@@ -11,6 +11,10 @@ public class Tablero {
 	
 	private int[][] tablero;
 	private int siguienteFicha;
+	
+	private int[] fichaSugerida_1 = new int [2];
+	private int[] fichaSugerida_2 = new int [2];
+	
 	Random random = new Random();
 	
 	public Tablero()
@@ -18,6 +22,7 @@ public class Tablero {
 		this.tablero = new int[FILAS][COLUMNAS];
 		iniciarTablero();
 		generarSiguienteFicha();
+		esGameOver();
 	}
 	
 	public void iniciarTablero()
@@ -54,9 +59,8 @@ public class Tablero {
 				{
 					System.out.print(tablero[fil][col] + ", ");
 				}
-				
-				
 			}
+			
 			System.out.println();
 		}
 	}
@@ -239,6 +243,7 @@ public class Tablero {
 			guardarFicha(fila);
 			guardarFila(getTamanioTablero() - 1, fila);
 	    	generarSiguienteFicha();
+	    	
 	    }
 		
 		return seMovio;
@@ -308,6 +313,29 @@ public class Tablero {
 
 	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
     public boolean esGameOver() {
+        
+		//verifico movimientos posibles horizontales y verticales
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                int actual = tablero[i][j];
+
+                //Aca verifico el vecino de la derechinha
+				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
+					
+					guardarJugadaSugerida(i, j, i, j+1);
+                    return false;
+                }
+
+				//Aca verifico el vecino de abajo
+                if (i + 1 < FILAS && puedenCombinarse(actual, tablero[i + 1][j])) {
+                	
+                	guardarJugadaSugerida(i, j, i+1, j);
+                    return false;
+                }
+            }
+        }
+        
+        //verifico si hay posiciones vacias
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
                 if (tablero[i][j] == 0) {
@@ -316,32 +344,27 @@ public class Tablero {
             }
         }
 
-		//Si el tablero esta lleno, verifico movimientos horizontales y verticales
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
-                int actual = tablero[i][j];
-
-                //Aca verifico el vecino de la derechinha
-				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
-                    return false;
-                }
-
-				//verifico vecino de izquierda(quiero dejar en claro que no soy de izquierda dea)
-
-				if (j - 1 >= 0 && puedenCombinarse(actual, tablero[i][j-1])) return false;
-
-
-				//verifico vecino de arriba (tira para arriba)
-				if (i - 1 >= 0 && puedenCombinarse(actual, tablero[i-1][j])) return false;
-				
-				
-				//Aca verifico el vecino de abajo
-                if (i + 1 < FILAS && puedenCombinarse(actual, tablero[i + 1][j])) {
-                    return false;
-                }
-            }
-        }
-		//Si no hay ceros ni nada, entonces es game over
+		//Si no hay ceros ni movimientos posibles, entonces es game over
         return true;
+    }
+    
+    private void guardarJugadaSugerida(int fila1, int col1, int fila2, int col2) {
+    	
+    	this.fichaSugerida_1[0] = fila1;
+    	this.fichaSugerida_1[1] = col1;
+    	
+    	this.fichaSugerida_2[0] = fila2;
+    	this.fichaSugerida_2[1] = col2;
+    }
+    
+    public int[] obtenerJugadaSugerida() {
+    	int[] jugadaSugerida = new int[4];
+    	
+    	jugadaSugerida[0] = this.fichaSugerida_1[1];
+    	jugadaSugerida[1] = this.fichaSugerida_1[0];
+    	jugadaSugerida[2] = this.fichaSugerida_2[1];
+    	jugadaSugerida[3] = this.fichaSugerida_2[0];
+    	
+    	return jugadaSugerida;
     }
 }
