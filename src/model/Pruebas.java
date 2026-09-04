@@ -6,16 +6,16 @@ public class Pruebas {
         Tablero tablero = new Tablero();
 
         // --- CASO 1: Combinación vertical de 1 y 2 en el borde superior ---
-        System.out.println("=== CASO 1: Hay 1 y 2 verticales arriba para juntar ===");
+        System.out.println("=== CASO 1: Hay una posicion vacia ===");
         int[][] matriz1 = {
+            {0, 2, 2, 2},
             {2, 2, 2, 2},
             {2, 2, 2, 2},
-            {1, 2, 2, 2},
-            {2, 2, 2, 2}
+            {1, 2, 2, 2}
         };
         cargarMatriz(tablero, matriz1);
         tablero.imprimir();
-        System.out.println("¿Es Game Over? (Debe ser FALSE porque el 1 y el 2 de arriba se combinan): " + tablero.esGameOver());
+        System.out.println("¿Es Game Over? (Debe ser FALSE porque existe una posicion vacia): " + tablero.esGameOver());
         int[] jugada = tablero.obtenerJugadaSugerida();
         System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
@@ -38,12 +38,12 @@ public class Pruebas {
 
 
         // --- CASO 3: Combinación vertical de 6 y 6 en el borde superior ---
-        System.out.println("=== CASO 3: Hay dos 6 verticales arriba para juntar ===");
+        System.out.println("=== CASO 3: Hay dos 6 horizontales para juntar ===");
         int[][] matriz3 = {
             {2, 3, 2, 2},
-            {2, 3, 2, 2},
-            {2, 2, 6, 2},
-            {2, 2, 6, 2}
+            {2, 2, 2, 2},
+            {2, 2, 6, 6},
+            {2, 2, 3, 2}
         };
         cargarMatriz(tablero, matriz3);
         tablero.imprimir();
