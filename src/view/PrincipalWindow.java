@@ -31,13 +31,13 @@ public class PrincipalWindow {
     }
 
     private void initialize() {
-        frame = new JFrame("Threes! - Programación III");
+        setFrame(new JFrame("Threes! - Programación III"));
         // Dimensiones respetando el maximo de 1366x768
-        frame.setBounds(100, 100, 500, 650);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setLocationRelativeTo(null);
-        frame.setResizable(false);
-        frame.getContentPane().setLayout(new BorderLayout(10, 10));
+        getFrame().setBounds(100, 100, 500, 650);
+        getFrame().setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        getFrame().setLocationRelativeTo(null);
+        getFrame().setResizable(false);
+        getFrame().getContentPane().setLayout(new BorderLayout(10, 10));
 
         // PANEL SUPERIOR (Puntaje y Siguiente Ficha) 
         JPanel panelSuperior = new JPanel(new GridLayout(1, 3, 10, 10));
@@ -54,7 +54,7 @@ public class PrincipalWindow {
         panelSuperior.add(lblPuntaje);
         panelSuperior.add(lblSiguienteFicha);
         panelSuperior.add(btnReiniciar);
-        frame.getContentPane().add(panelSuperior, BorderLayout.NORTH);
+        getFrame().getContentPane().add(panelSuperior, BorderLayout.NORTH);
 
         // PANEL CENTRAL (Grilla 4x4)
         panelTablero = new JPanel(new GridLayout(FILAS, COLUMNAS, 8, 8));
@@ -74,26 +74,26 @@ public class PrincipalWindow {
                 panelTablero.add(lbl);
             }
         }
-        frame.getContentPane().add(panelTablero, BorderLayout.CENTER);
+        getFrame().getContentPane().add(panelTablero, BorderLayout.CENTER);
 
         // PANEL INFERIOR (Estado) 
         lblEstado = new JLabel(" Usa las flechas del teclado para mover las fichas", SwingConstants.CENTER);
-        frame.getContentPane().add(lblEstado, BorderLayout.SOUTH);
+        getFrame().getContentPane().add(lblEstado, BorderLayout.SOUTH);
 
         // Hace que la ventana reciba los toques de teclado altoque
-        frame.setFocusable(true);
-        frame.requestFocusInWindow();
+        getFrame().setFocusable(true);
+        getFrame().requestFocusInWindow();
     }
 
     // METODOS DE CONEXION PARA EL PRESENTER 
 
     public void setVisible(boolean visible) {
-        frame.setVisible(visible);
+        getFrame().setVisible(visible);
     }
 
     // Hace que el Presenter se fije las flechas del teclado
     public void setTecladoListener(KeyListener listener) {
-        frame.addKeyListener(listener);
+        getFrame().addKeyListener(listener);
     }
 
     // Hace que el Presenter se fije el boton de reinicio
@@ -128,4 +128,14 @@ public class PrincipalWindow {
     public void mostrarMensajeEstado(String mensaje) {
         lblEstado.setText(mensaje);
     }
+
+	public JFrame getFrame() {
+		return frame;
+	}
+
+	public void setFrame(JFrame frame) {
+		this.frame = frame;
+	}
+    
+    
 }
