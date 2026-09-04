@@ -9,8 +9,8 @@ public class Tablero {
 	private static final int CANTIDAD_FICHAS_INICIALES = 9;
 	
 	
-	private int[][] tablero;
-	private int siguienteFicha;
+	private Ficha[][] tablero;
+	private Ficha siguienteFicha;
 	
 	private int[] fichaSugerida_1 = new int [2];
 	private int[] fichaSugerida_2 = new int [2];
@@ -19,7 +19,7 @@ public class Tablero {
 	
 	public Tablero()
 	{
-		this.tablero = new int[FILAS][COLUMNAS];
+		this.tablero = new Ficha[FILAS][COLUMNAS];
 		iniciarTablero();
 		generarSiguienteFicha();
 		esGameOver();
@@ -37,7 +37,7 @@ public class Tablero {
 
 	        if(posicionEstaVacia(filaRandom, columnaRandom))
 	        {
-	            int fichaRandom = random.nextInt(3) + 1;
+	            Ficha fichaRandom = new Ficha();
 
 	            tablero[filaRandom][columnaRandom] = fichaRandom;
 	            k++;
@@ -51,13 +51,13 @@ public class Tablero {
 		{
 			for(int col = 0; col < tablero[0].length; col ++ )
 			{
-				if(col == tablero[0].length -1)
-					{
-					System.out.print(tablero[fil][col]);
-					}
-				else
-				{
-					System.out.print(tablero[fil][col] + ", ");
+				if(col == tablero[0].length -1) {
+					if (tablero[fil][col] != null) System.out.print(tablero[fil][col].getNumero());
+					else System.out.print(0);
+				}
+				else {
+					if (tablero[fil][col] != null) System.out.print(tablero[fil][col].getNumero() + ", ");
+					else System.out.print(0 + ", ");
 				}
 			}
 			
@@ -67,22 +67,23 @@ public class Tablero {
 	
 	public int mostrarValor(int fila, int columna)
 	{
-		return tablero[fila][columna];
+		if (tablero[fila][columna] == null) return 0;
+		return tablero[fila][columna].getNumero();
 	}
 	
 	public void cambiarValor(int fila, int columna, int nuevoValor)
 	{
-		tablero[fila][columna] = nuevoValor;
+		//tablero[fila][columna] = nuevoValor;
 	}
 	
 	private boolean posicionEstaVacia(int fila, int columna)
 	{
-	    return tablero[fila][columna] == 0;
+	    return tablero[fila][columna] == null;
 	}
 	
-	private int[] obtenerColumna(int columna)
+	private Ficha[] obtenerColumna(int columna)
 	{
-	    int[] arr = new int[tablero.length];
+	    Ficha[] arr = new Ficha[tablero.length];
 
 	    for(int fila = 0; fila < tablero.length; fila++)
 	    {
@@ -92,7 +93,7 @@ public class Tablero {
 	    return arr;
 	}
 	
-	private void guardarColumna(int columna, int[] arr)
+	private void guardarColumna(int columna, Ficha[] arr)
 	{
 	    for(int fila = 0; fila < tablero.length; fila++)
 	    {
@@ -100,7 +101,7 @@ public class Tablero {
 	    }
 	}
 	
-	private void guardarFila(int fila, int[] arr)
+	private void guardarFila(int fila, Ficha[] arr)
 	{
 	    for(int columna = 0; columna < tablero.length; columna++)
 	    {
@@ -108,7 +109,7 @@ public class Tablero {
 	    }
 	}
 	
-	private boolean desplazar(int[] arr, Direccion direccion) {
+	private boolean desplazar(Ficha[] arr, Direccion direccion) {
 
 	    int inicio;
 	    int fin;
@@ -133,30 +134,9 @@ public class Tablero {
 
 	        int vecino = k + sentido;
 
-	        if (arr[k] != 0 && arr[vecino] == 0) {
+	        if (arr[k] != null && arr[vecino] == null || arr[k] != null && arr[k].sePuedeCombinarCon(arr[vecino])) {
 	            arr[vecino] = arr[k];
-	            arr[k] = 0;
-	            desplazamientos++;
-	        }
-
-	        if (arr[k] == 1 && arr[vecino] == 2) {
-	            arr[vecino] = arr[k] + arr[vecino];
-	            arr[k] = 0;
-	            desplazamientos++;
-	        }
-
-	        if (arr[k] == 2 && arr[vecino] == 1) {
-	            arr[vecino] = arr[k] + arr[vecino];
-	            arr[k] = 0;
-	            desplazamientos++;
-	        }
-
-	        if (arr[k] != 0 && arr[k] == arr[vecino] &&
-	            arr[k] % 3 == 0 &&
-	            arr[vecino] % 3 == 0) {
-
-	            arr[vecino] = arr[k] + arr[vecino];
-	            arr[k] = 0;
+	            arr[k] = null;
 	            desplazamientos++;
 	        }
 	    }
@@ -175,7 +155,7 @@ public class Tablero {
 	    
 	    if(seMovio)
 	    {
-	    	int[] columna = obtenerColumna(0);
+	    	Ficha[] columna = obtenerColumna(0);
 			guardarFicha(columna);
 			guardarColumna(0, columna);
 	    	generarSiguienteFicha();
@@ -195,7 +175,7 @@ public class Tablero {
 	    
 	    if(seMovio)
 	    {
-	    	int[] columna = obtenerColumna(getTamanioTablero() - 1);
+	    	Ficha[] columna = obtenerColumna(getTamanioTablero() - 1);
 			guardarFicha(columna);
 			guardarColumna(getTamanioTablero() - 1, columna);
 	    	generarSiguienteFicha();
@@ -210,14 +190,14 @@ public class Tablero {
 		
 		for(int k = 0; k < tablero.length; k++)
 		{
-			int[] columna = obtenerColumna(k);
+			Ficha[] columna = obtenerColumna(k);
 			seMovio = desplazar(columna, Direccion.DERECHA) || seMovio;
 			guardarColumna(k, columna);
 		}
 		
 		if(seMovio)
 	    {
-	    	int[] fila = obtenerFila(0);
+	    	Ficha[] fila = obtenerFila(0);
 			guardarFicha(fila);
 			guardarFila(0, fila);
 	    	generarSiguienteFicha();
@@ -232,14 +212,14 @@ public class Tablero {
 		
 		for(int k = 0; k < tablero.length; k++)
 		{
-			int[] columna = obtenerColumna(k);
+			Ficha[] columna = obtenerColumna(k);
 			seMovio = desplazar(columna, Direccion.IZQUIERDA) || seMovio;
 			guardarColumna(k, columna);
 		}
 		
 		if(seMovio)
 	    {
-	    	int[] fila = obtenerFila(getTamanioTablero() - 1);
+	    	Ficha[] fila = obtenerFila(getTamanioTablero() - 1);
 			guardarFicha(fila);
 			guardarFila(getTamanioTablero() - 1, fila);
 	    	generarSiguienteFicha();
@@ -249,7 +229,7 @@ public class Tablero {
 		return seMovio;
 	}
 	
-	public int[] obtenerFila(int n)
+	public Ficha[] obtenerFila(int n)
 	{
 		return tablero[n];
 	}
@@ -265,51 +245,29 @@ public class Tablero {
 	
 	private void generarSiguienteFicha() {
 		
-		this.siguienteFicha = random.nextInt(2) + 1;
+		this.siguienteFicha = new Ficha();
 	}
 	
-	public void ubicarFicha(Direccion direccion)
-	{
-		if(direccion == Direccion.DERECHA)
-		{
-			int[] columna = obtenerColumna(0);
-			guardarFicha(columna);
-			guardarColumna(0, columna);
-			
-		}
-	}
-	
-	private void guardarFicha(int[] arr)
+	private void guardarFicha(Ficha[] arr)
 	{
 		boolean seGuardo = true;
 		
 		for(int pos = 0; pos < arr.length; pos++)
 		{
-			seGuardo = seGuardo && arr[pos] != 0;
+			seGuardo = seGuardo && arr[pos] != null;
 		}
 		
 		while(!seGuardo)
 		{
 			int posicionRandom = random.nextInt(arr.length);
 			
-			if(arr[posicionRandom] == 0)
+			if(arr[posicionRandom] == null)
 			{
 				arr[posicionRandom] = this.siguienteFicha;
 				seGuardo = true;
 			}
 		}
 	}
-
-	// Verifica si existen combinaciones validas entre dos fichas vecinas
-    private boolean puedenCombinarse(int ficha1, int ficha2) {
-    	
-    	boolean puedenCombinarse = false;
-    	
-    	puedenCombinarse = puedenCombinarse || (ficha1 == 1 && ficha2 == 2)
-    			|| (ficha1 == 2 && ficha2 == 1) || (ficha1 >= 3 && ficha1 == ficha2);
-    	
-        return puedenCombinarse;
-    }
 
 	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
     public boolean esGameOver() {
@@ -318,20 +276,22 @@ public class Tablero {
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
             	
-                int actual = tablero[i][j];
+                Ficha actual = tablero[i][j];
                 
-                //Aca verifico el vecino de la derechinha
-				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
-					
-					guardarJugadaSugerida(i, j, i, j+1);
-                    return false;
-                }
+                if (actual != null) {
+                	//Aca verifico el vecino de la derechinha
+    				if (j + 1 < COLUMNAS && actual.sePuedeCombinarCon(tablero[i][j + 1])) {
+    					
+    					guardarJugadaSugerida(i, j, i, j+1);
+                        return false;
+                    }
 
-				//Aca verifico el vecino de abajo
-                if (i + 1 < FILAS && puedenCombinarse(actual, tablero[i + 1][j])) {
-                	
-                	guardarJugadaSugerida(i, j, i+1, j);
-                    return false;
+    				//Aca verifico el vecino de abajo
+                    if (i + 1 < FILAS && actual.sePuedeCombinarCon(tablero[i + 1][j])) {
+                    	
+                    	guardarJugadaSugerida(i, j, i+1, j);
+                        return false;
+                    }
                 }
             }
         }
@@ -341,7 +301,7 @@ public class Tablero {
      
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
-                if (tablero[i][j] == 0) {
+                if (tablero[i][j] == null) {
                     return false;
                 }
             }
