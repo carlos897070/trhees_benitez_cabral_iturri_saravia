@@ -302,23 +302,24 @@ public class Tablero {
 
 	// Verifica si existen combinaciones validas entre dos fichas vecinas
     private boolean puedenCombinarse(int ficha1, int ficha2) {
-        if ((ficha1 == 1 && ficha2 == 2) || (ficha1 == 2 && ficha2 == 1)) {
-            return true;
-        }
-        if (ficha1 >= 3 && ficha1 == ficha2) {
-            return true;
-        }
-        return false;
+    	
+    	boolean puedenCombinarse = false;
+    	
+    	puedenCombinarse = puedenCombinarse || (ficha1 == 1 && ficha2 == 2)
+    			|| (ficha1 == 2 && ficha2 == 1) || (ficha1 >= 3 && ficha1 == ficha2);
+    	
+        return puedenCombinarse;
     }
 
 	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
     public boolean esGameOver() {
-        
+    	
 		//verifico movimientos posibles horizontales y verticales
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
+            	
                 int actual = tablero[i][j];
-
+                
                 //Aca verifico el vecino de la derechinha
 				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
 					
@@ -335,7 +336,9 @@ public class Tablero {
             }
         }
         
-        //verifico si hay posiciones vacias
+        // Si no existe una jugada sugerida 
+        guardarJugadaSugerida(-1,-1,-1,-1);
+     
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
                 if (tablero[i][j] == 0) {
@@ -360,10 +363,10 @@ public class Tablero {
     public int[] obtenerJugadaSugerida() {
     	int[] jugadaSugerida = new int[4];
     	
-    	jugadaSugerida[0] = this.fichaSugerida_1[1];
-    	jugadaSugerida[1] = this.fichaSugerida_1[0];
-    	jugadaSugerida[2] = this.fichaSugerida_2[1];
-    	jugadaSugerida[3] = this.fichaSugerida_2[0];
+    	jugadaSugerida[0] = this.fichaSugerida_1[0];
+    	jugadaSugerida[1] = this.fichaSugerida_1[1];
+    	jugadaSugerida[2] = this.fichaSugerida_2[0];
+    	jugadaSugerida[3] = this.fichaSugerida_2[1];
     	
     	return jugadaSugerida;
     }
