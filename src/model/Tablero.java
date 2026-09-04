@@ -313,13 +313,13 @@ public class Tablero {
 
 	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
     public boolean esGameOver() {
-        
+    	
 		//verifico movimientos posibles horizontales y verticales
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
             	
                 int actual = tablero[i][j];
-
+                
                 //Aca verifico el vecino de la derechinha
 				if (j + 1 < COLUMNAS && puedenCombinarse(actual, tablero[i][j + 1])) {
 					
@@ -335,6 +335,9 @@ public class Tablero {
                 }
             }
         }
+        
+        // Si no existe una jugada sugerida 
+        guardarJugadaSugerida(-1,-1,-1,-1);
      
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
