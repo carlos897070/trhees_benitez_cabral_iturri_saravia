@@ -1,114 +1,131 @@
 package view;
 
+import java.awt.BorderLayout;
 import java.awt.Color;
-import java.awt.EventQueue;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.ActionListener;
+import java.awt.event.KeyListener;
+import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.UIManager;
+import javax.swing.SwingConstants;
 
-import bridge.Present;
-import bridge.Observador;
-import model.Tablero;
-
-public class PrincipalWindow implements InterfazVista {
+public class PrincipalWindow {
 
     private JFrame frame;
-    private Present presentador; 
-    private Tablero tablero;
-    
-    // Matriz de etiquetas para representar visualmente el tablero 4x4
-    private JLabel[][] matrizCeldas = new JLabel[4][4];
+    private JLabel lblPuntaje;
+    private JLabel lblSiguienteFicha; 
+    private JLabel lblEstado;
+    private JButton btnReiniciar;
+    private JPanel panelTablero;
+    private JLabel[][] casillas; // Este JLabel para la grilla 4x4
 
-    public static void main(String[] args) {
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch(Exception e) {}
-        
-        EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                try {
-                    PrincipalWindow window = new PrincipalWindow();
-                    window.frame.setVisible(true);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-        });
-    }
+    private final int FILAS = 4;
+    private final int COLUMNAS = 4;
 
     public PrincipalWindow() {
-        this.tablero = new Tablero();
-        this.presentador = new Present(this.tablero, new Observador(this));
-        
         initialize();
-        actualizarInterfaz(); // Pintamos el tablero inicial al abrir la ventana
     }
 
     private void initialize() {
-        frame = new JFrame();
-        frame.setTitle("Threes");
-        frame.setBounds(100, 100, 450, 550);
+        frame = new JFrame("Threes! - Programación III");
+        // Dimensiones respetando el maximo de 1366x768
+        frame.setBounds(100, 100, 500, 650);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
-        frame.getContentPane().setLayout(null);
+        frame.getContentPane().setLayout(new BorderLayout(10, 10));
 
-        // Color de fondo general (Threes)
-        Color colorFondoThrees = new Color(74, 45, 61); 
-        frame.getContentPane().setBackground(colorFondoThrees);
+        // PANEL SUPERIOR (Puntaje y Siguiente Ficha) 
+        JPanel panelSuperior = new JPanel(new GridLayout(1, 3, 10, 10));
+        
+        lblPuntaje = new JLabel("Puntaje: 0", SwingConstants.CENTER);
+        lblPuntaje.setFont(new Font("Arial", Font.BOLD, 16));
 
-        // Panel contenedor para la grilla 4x4 del tablero
-        JPanel panelTablero = new JPanel();
-        panelTablero.setBounds(35, 50, 365, 365);
-        panelTablero.setLayout(new GridLayout(4, 4, 8, 8)); // 4 filas, 4 columnas con 8px de separación
-        panelTablero.setBackground(new Color(50, 30, 42)); // Fondo interno del tablero
+        lblSiguienteFicha = new JLabel("Próxima: -", SwingConstants.CENTER);
+        lblSiguienteFicha.setFont(new Font("Arial", Font.BOLD, 16));
 
-        // Creamos las 16 celdas de la grilla
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                JLabel celda = new JLabel("", JLabel.CENTER);
-                celda.setOpaque(true);
-                celda.setFont(new Font("Arial", Font.BOLD, 32));
-                celda.setForeground(new Color(80, 80, 80));
-                matrizCeldas[i][j] = celda;
-                panelTablero.add(celda);
+        btnReiniciar = new JButton("Reiniciar");
+        btnReiniciar.setFocusable(false); // Importante para que el foco no interfiera con las flechas del teclado
+
+        panelSuperior.add(lblPuntaje);
+        panelSuperior.add(lblSiguienteFicha);
+        panelSuperior.add(btnReiniciar);
+        frame.getContentPane().add(panelSuperior, BorderLayout.NORTH);
+
+        // PANEL CENTRAL (Grilla 4x4)
+        panelTablero = new JPanel(new GridLayout(FILAS, COLUMNAS, 8, 8));
+        panelTablero.setBackground(new Color(180, 200, 210));
+        panelTablero.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        
+        casillas = new JLabel[FILAS][COLUMNAS];
+
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                JLabel lbl = new JLabel("", SwingConstants.CENTER);
+                lbl.setFont(new Font("Arial", Font.BOLD, 24));
+                lbl.setOpaque(true);
+                lbl.setBackground(Color.WHITE);
+                lbl.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY));
+                casillas[i][j] = lbl;
+                panelTablero.add(lbl);
             }
         }
+        frame.getContentPane().add(panelTablero, BorderLayout.CENTER);
 
-        frame.getContentPane().add(panelTablero);
+        // PANEL INFERIOR (Estado) 
+        lblEstado = new JLabel(" Usa las flechas del teclado para mover las fichas", SwingConstants.CENTER);
+        frame.getContentPane().add(lblEstado, BorderLayout.SOUTH);
+
+        // Hace que la ventana reciba los toques de teclado altoque
+        frame.setFocusable(true);
+        frame.requestFocusInWindow();
     }
 
-    @Override
-    public void actualizarInterfaz() {
-        // Recorremos el modelo (tablero) y actualizamos los textos y colores en la vista
-        for (int i = 0; i < 4; i++) {
-            for (int j = 0; j < 4; j++) {
-                int valor = tablero.mostrarValor(i, j);
-                
-                if (valor == 0) {
-                    matrizCeldas[i][j].setText("");
-                    matrizCeldas[i][j].setBackground(new Color(215, 205, 210)); // Celda vacía
-                } else {
-                    matrizCeldas[i][j].setText(String.valueOf(valor));
-                    
-                    // Colores clásicos básicos de Threes según la ficha
-                    if (valor == 1) {
-                        matrizCeldas[i][j].setBackground(new Color(112, 209, 242)); // Azul para el 1
-                    } else if (valor == 2) {
-                        matrizCeldas[i][j].setBackground(new Color(242, 112, 149)); // Rojo/Rosado para el 2
-                    } else {
-                        matrizCeldas[i][j].setBackground(new Color(255, 255, 255)); // Blanco para los múltiplos de 3
-                    }
-                }
-            }
+    // METODOS DE CONEXION PARA EL PRESENTER 
+
+    public void setVisible(boolean visible) {
+        frame.setVisible(visible);
+    }
+
+    // Hace que el Presenter se fije las flechas del teclado
+    public void setTecladoListener(KeyListener listener) {
+        frame.addKeyListener(listener);
+    }
+
+    // Hace que el Presenter se fije el boton de reinicio
+    public void setReiniciarListener(ActionListener listener) {
+        btnReiniciar.addActionListener(listener);
+    }
+
+    // Actualiza visualmente el numero de una casilla
+    public void actualizarCasilla(int fila, int columna, int valor) {
+        if (valor == 0) {
+            casillas[fila][columna].setText("");
+            casillas[fila][columna].setBackground(Color.WHITE);
+        } 
+		
+		else {
+            casillas[fila][columna].setText(String.valueOf(valor));
+
+            if (valor == 1) casillas[fila][columna].setBackground(new Color(102, 204, 255));
+            else if (valor == 2) casillas[fila][columna].setBackground(new Color(255, 102, 128));
+            else casillas[fila][columna].setBackground(Color.WHITE);
         }
     }
 
-    @Override
-    public void notificarGameOver(int puntajeFinal) {
-        System.out.println("¡Game Over! Puntaje final: " + puntajeFinal);
+    public void actualizarPuntaje(int puntaje) {
+        lblPuntaje.setText("Puntaje: " + puntaje);
+    }
+
+    public void actualizarSiguienteFicha(int valor) {
+        lblSiguienteFicha.setText("Proxima: " + valor);
+    }
+
+    public void mostrarMensajeEstado(String mensaje) {
+        lblEstado.setText(mensaje);
     }
 }
