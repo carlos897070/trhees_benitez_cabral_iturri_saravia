@@ -73,7 +73,14 @@ public class Tablero {
 	
 	public void cambiarValor(int fila, int columna, int nuevoValor)
 	{
-		//tablero[fila][columna] = nuevoValor;
+		if(nuevoValor == 0)
+	    {
+	        tablero[fila][columna] = null;
+	    }
+	    else
+	    {
+	        tablero[fila][columna] = new Ficha(nuevoValor);
+	    }
 	}
 	
 	private boolean posicionEstaVacia(int fila, int columna)
@@ -134,8 +141,16 @@ public class Tablero {
 
 	        int vecino = k + sentido;
 
-	        if (arr[k] != null && arr[vecino] == null || arr[k] != null && arr[k].sePuedeCombinarCon(arr[vecino])) {
+	        if (arr[k] != null && arr[vecino] == null) {
+
 	            arr[vecino] = arr[k];
+	            arr[k] = null;
+	            desplazamientos++;
+
+	        }
+	        if (arr[k] != null && arr[k].sePuedeCombinarCon(arr[vecino])) {
+
+	            arr[vecino].combinarFichaCon(arr[k]);
 	            arr[k] = null;
 	            desplazamientos++;
 	        }

@@ -5,6 +5,7 @@ public class Pruebas {
     public static void main(String[] args) {
         Tablero tablero = new Tablero();
         Puntaje puntaje = new Puntaje();
+        
         puntaje.calcularPuntaje(tablero);
         tablero.imprimir();
         puntaje.imprimir();
