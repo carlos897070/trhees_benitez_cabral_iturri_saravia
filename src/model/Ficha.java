@@ -28,10 +28,16 @@ public class Ficha {
 	}
 	
 	public void combinarFichaCon(Ficha ficha) {
+		if (ficha == null) {
+			return;
+		}
 		this.numero += ficha.getNumero();
 	}
 	
 	public boolean esIgual(Ficha ficha) {
+		if (ficha == null) {
+			return false;
+		}
 		return this.numero == ficha.getNumero();
 	}
 	

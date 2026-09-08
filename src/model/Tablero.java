@@ -258,10 +258,10 @@ public class Tablero {
 		return tablero.length;
 	}
 	
-	private void generarSiguienteFicha() {
-		
-		this.siguienteFicha = new Ficha();
-	}
+	public int generarSiguienteFicha() {
+    this.siguienteFicha = new Ficha();
+    return this.siguienteFicha.getNumero();
+}
 	
 	private void guardarFicha(Ficha[] arr)
 	{
@@ -345,4 +345,10 @@ public class Tablero {
     	
     	return jugadaSugerida;
     }
+
+	public void reiniciarTablero() {
+    this.tablero = new Ficha[FILAS][COLUMNAS];
+    iniciarTablero();
+    generarSiguienteFicha();
+	}
 }

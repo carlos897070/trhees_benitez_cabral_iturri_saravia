@@ -48,11 +48,11 @@ public class Presenter {
         actualizarTodaLaVista();
     }
 
-    public void reiniciarJuego() {
-        // Lógica de reinicio 
-        actualizarTodaLaVista();
-        vista.getFrame().requestFocusInWindow();
-    }
+public void reiniciarJuego() {
+    tablero.reiniciarTablero(); // Limpia el modelo y genera fichas nuevas
+    actualizarTodaLaVista();    // Refresca puntaje, casillas y proxima ficha en la vista
+    vista.getFrame().requestFocusInWindow();
+}
 
     public void procesarMovimiento(int keyCode) {
         if (tablero.esGameOver()) {
