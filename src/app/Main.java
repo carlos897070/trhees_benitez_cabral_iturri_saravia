@@ -2,7 +2,7 @@ package app;
 
 import java.awt.EventQueue;
 
-import view.PrincipalWindow;
+import view.VistaPrincipal;
 
 public class Main {
 
@@ -10,7 +10,7 @@ public class Main {
 		EventQueue.invokeLater(new Runnable() {
 			public void run() {
 				try {
-					PrincipalWindow window = new PrincipalWindow();
+					VistaPrincipal window = new VistaPrincipal();
 					window.getFrame().setVisible(true);
 				} catch (Exception e) {
 					e.printStackTrace();
