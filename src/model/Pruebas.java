@@ -4,7 +4,31 @@ public class Pruebas {
 
     public static void main(String[] args) {
         Tablero tablero = new Tablero();
+        Puntaje puntaje = new Puntaje();
+        
+        puntaje.calcularPuntaje(tablero);
+        tablero.imprimir();
+        puntaje.imprimir();
+        System.out.println();
 
+        tablero.moverDerecha();
+        puntaje.calcularPuntaje(tablero);
+        tablero.imprimir();
+        puntaje.imprimir();
+        System.out.println();
+        
+        tablero.moverDerecha();
+        puntaje.calcularPuntaje(tablero);
+        tablero.imprimir();
+        puntaje.imprimir();
+        System.out.println();
+        
+        tablero.moverDerecha();
+        puntaje.calcularPuntaje(tablero);
+        tablero.imprimir();
+        puntaje.imprimir();
+        System.out.println();
+        
         // --- CASO 1: Combinación vertical de 1 y 2 en el borde superior ---
         System.out.println("=== CASO 1: Hay una posicion vacia ===");
         int[][] matriz1 = {
@@ -80,6 +104,8 @@ public class Pruebas {
         cargarMatriz(tablero, matrizBloqueada);
         tablero.imprimir();
         System.out.println("¿Es Game Over? (Debe ser TRUE porque no hay espacios y los 2 no se juntan): " + tablero.esGameOver());
+        
+        
     }
 
     // Método auxiliar para volcar una matriz de prueba al tablero
