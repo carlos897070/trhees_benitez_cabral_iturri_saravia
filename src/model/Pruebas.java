@@ -11,23 +11,13 @@ public class Pruebas {
         puntaje.imprimir();
         System.out.println();
 
-        tablero.moverDerecha();
-        puntaje.calcularPuntaje(tablero);
-        tablero.imprimir();
-        puntaje.imprimir();
-        System.out.println();
-        
-        tablero.moverDerecha();
-        puntaje.calcularPuntaje(tablero);
-        tablero.imprimir();
-        puntaje.imprimir();
-        System.out.println();
-        
-        tablero.moverDerecha();
-        puntaje.calcularPuntaje(tablero);
-        tablero.imprimir();
-        puntaje.imprimir();
-        System.out.println();
+        for (int i = 0; i < 3; i++){
+            tablero.moverDerecha();
+            puntaje.calcularPuntaje(tablero);
+            tablero.imprimir();
+            puntaje.imprimir();
+            System.out.println();
+        }
         
         // --- CASO 1: Combinación vertical de 1 y 2 en el borde superior ---
         System.out.println("=== CASO 1: Hay una posicion vacia ===");

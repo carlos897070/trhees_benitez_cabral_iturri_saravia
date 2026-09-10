@@ -83,7 +83,7 @@ public void reiniciarJuego() {
             actualizarTodaLaVista();
 
             if (tablero.esGameOver()) {
-                vista.mostrarMensajeEstado("¡Juego Terminado!");
+                vista.mostrarMensajeEstado("¡Game Over!");
             }
         }
 
