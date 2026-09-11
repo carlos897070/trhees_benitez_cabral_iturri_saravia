@@ -5,7 +5,7 @@ import java.util.Random;
 public class Ficha {
 
 	private int numero;
-	Random random = new Random();
+	private static Random random = new Random();
 	
 	public Ficha()
 	{

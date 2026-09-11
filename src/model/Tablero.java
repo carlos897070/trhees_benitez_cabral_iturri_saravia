@@ -15,7 +15,7 @@ public class Tablero {
 	private int[] fichaSugerida_1 = new int [2];
 	private int[] fichaSugerida_2 = new int [2];
 	
-	Random random = new Random();
+	private static Random random = new Random();
 	
 	public Tablero()
 	{
