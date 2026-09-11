@@ -10,7 +10,7 @@ import javax.swing.SwingConstants;
 public class PanelInformacion {
 
     private JPanel panelPrincipal;
-    private Color colorPanelFondo, colorCasillas, colorBordes,
+    private Color colorPanelFondo, colorCasillaVacia, colorBordes,
     colorCasilla1, colorCasilla2, colorCasillaMultiplo3, colorPuntajeActual, ColorMejorPuntaje;
     private static Font fuente = new Font("Arial", Font.BOLD, 18);
 
@@ -32,7 +32,7 @@ public class PanelInformacion {
         this.panelMejorPuntaje = new JPanel();
         
         this.colorPanelFondo = VistaPrincipal.getColorFondo();
-        this.colorCasillas = new Color(68, 68, 68);
+        this.colorCasillaVacia = new Color(68, 68, 68);
         this.colorBordes = new Color(12, 12, 12);
         this.colorCasilla1 = PanelTablero.colorCasilla1;
         this.colorCasilla2 = PanelTablero.colorCasilla2;
@@ -50,7 +50,7 @@ public class PanelInformacion {
 
         // 1. Puntaje actual
         this.panelPuntajeActual.setBounds(0, 0, 60, 44);
-        this.panelPuntajeActual.setBackground(colorCasillas);
+        this.panelPuntajeActual.setBackground(colorCasillaVacia);
         this.panelPuntajeActual.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
         
         this.lblPuntajeActual = new JLabel("0", SwingConstants.CENTER);
@@ -61,7 +61,7 @@ public class PanelInformacion {
         
         // 2. Mejor puntaje
         this.panelMejorPuntaje.setBounds(80, 0, 80, 44);
-        this.panelMejorPuntaje.setBackground(colorCasillas);
+        this.panelMejorPuntaje.setBackground(colorCasillaVacia);
         this.panelMejorPuntaje.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
         
         this.lblMejorPuntaje = new JLabel("0", SwingConstants.CENTER);
@@ -79,34 +79,36 @@ public class PanelInformacion {
         
     }
     
-    private void actualizarColorCasillaSiguienteFicha(JLabel label, JPanel panel)
+    private void actualizarColorCasillaSiguienteFicha(
+    		Color colorCasillaVacia, Color colorCasilla1, Color colorCasilla2, Color colorCasillaMultiplo3)
     {
-    	if(label.getText().isEmpty())
+    	if(lblProximaFicha.getText().isEmpty())
     	{
-    		panel.setBackground(colorCasillas);
-    		label.setForeground(Color.WHITE);
-    		label.setFont(fuente);
+    		panelProximaFicha.setBackground(colorCasillaVacia);
+    		lblProximaFicha.setForeground(Color.WHITE);
+    		lblProximaFicha.setFont(fuente);
     		return;
     	}
     	
-    	if(label.getText().equals("1")) 
-    		panel.setBackground(colorCasilla1);
-    		label.setForeground(Color.WHITE);
-    		label.setFont(fuente);
+    	if(lblProximaFicha.getText().equals("1")) 
+    		panelProximaFicha.setBackground(colorCasilla1);
+    		lblProximaFicha.setForeground(Color.WHITE);
+    		lblProximaFicha.setFont(fuente);
     	
-    	if(label.getText().equals("2"))
+    	if(lblProximaFicha.getText().equals("2"))
     	{
-    		panel.setBackground(colorCasilla2);
-    		label.setForeground(Color.WHITE);
-    		label.setFont(fuente);
+    		panelProximaFicha.setBackground(colorCasilla2);
+    		lblProximaFicha.setForeground(Color.WHITE);
+    		lblProximaFicha.setFont(fuente);
     	}
-    	if(Integer.parseInt(label.getText())%3 == 0)
+    	if(Integer.parseInt(lblProximaFicha.getText())%3 == 0)
     	{
-    		panel.setBackground(colorCasillaMultiplo3);
-    		label.setForeground(Color.BLACK);
-    		label.setFont(fuente);
+    		panelProximaFicha.setBackground(colorCasillaMultiplo3);
+    		lblProximaFicha.setForeground(Color.BLACK);
+    		lblProximaFicha.setFont(fuente);
     	}
     }
+    
 
     // Métodos para actualizar los valores desde afuera
     public void actualizarPuntaje(int puntaje) {
@@ -119,7 +121,7 @@ public class PanelInformacion {
 
     public void actualizarSiguienteFicha(int valorFicha) {
         lblProximaFicha.setText(String.valueOf(valorFicha));
-        actualizarColorCasillaSiguienteFicha(lblProximaFicha, panelProximaFicha);
+        actualizarColorCasillaSiguienteFicha(colorCasillaVacia, colorCasilla1, colorCasilla2, colorCasillaMultiplo3);
     }
     
     public JPanel getPanelInformacion() {

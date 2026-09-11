@@ -95,7 +95,7 @@ public class PanelTablero {
         actualizarColorCasilla(etiquetas[fil][col], casillas[fil][col]);
     }
 
-    public JPanel getPanel() {
+    public JPanel getPanelTablero() {
         return panel;
     }
 }

@@ -1,5 +1,6 @@
 package bridge;
 
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyAdapter;
@@ -58,6 +59,12 @@ public class Presenter {
         vista.getPanelBotones().getBtnReiniciar().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		reiniciarJuego();
+        	}
+        });
+        
+        vista.getBotonTema().addActionListener(new ActionListener() {
+        	public void actionPerformed(ActionEvent e) {
+        		vista.cambiarTema();
         	}
         });
     }
