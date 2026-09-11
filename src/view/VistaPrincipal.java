@@ -75,6 +75,10 @@ public class VistaPrincipal {
     public void actualizarPuntaje(int puntos) {
         panelSuperior.actualizarPuntaje(puntos);
     }
+    
+    public void actualizarMejorPuntaje(int puntos) {
+        panelSuperior.actualizarMejorPuntaje(puntos);
+    }
 
     public void actualizarSiguienteFicha(int ficha) {
         panelSuperior.actualizarSiguienteFicha(ficha);

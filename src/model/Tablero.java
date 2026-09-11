@@ -20,10 +20,12 @@ public class Tablero {
 	public Tablero()
 	{
 		this.tablero = new Ficha[FILAS][COLUMNAS];
+		
 		iniciarTablero();
 		generarSiguienteFicha();
-		esGameOver();
 	}
+	
+	
 	
 	public void iniciarTablero()
 	{
@@ -347,8 +349,10 @@ public class Tablero {
     }
 
 	public void reiniciarTablero() {
+		
     this.tablero = new Ficha[FILAS][COLUMNAS];
     iniciarTablero();
     generarSiguienteFicha();
+    
 	}
 }

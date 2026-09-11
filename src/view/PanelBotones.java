@@ -59,6 +59,7 @@ public class PanelBotones {
         
         btnReiniciar = new JButton("New Game");
         btnReiniciar.setFont(new Font("Segoe Print", Font.BOLD, 24));
+        btnReiniciar.setForeground(new Color(222, 222, 222));
         btnReiniciar.setBounds(50, 124, 200, 36);
         btnReiniciar.setBackground(colorBotones);
         panel.add(btnReiniciar);

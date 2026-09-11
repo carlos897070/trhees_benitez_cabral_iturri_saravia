@@ -11,7 +11,7 @@ public class PanelInformacion {
 
     private JPanel panelPrincipal;
     private Color colorPanelFondo, colorCasillas, colorBordes,
-    colorCasilla1, colorCasilla2, colorCasillaMultiplo3, colorPuntajeActual;
+    colorCasilla1, colorCasilla2, colorCasillaMultiplo3, colorPuntajeActual, ColorMejorPuntaje;
     private static Font fuente = new Font("Arial", Font.BOLD, 18);
 
     // Etiquetas para mostrar la información
@@ -32,12 +32,14 @@ public class PanelInformacion {
         this.panelMejorPuntaje = new JPanel();
         
         this.colorPanelFondo = VistaPrincipal.getColorFondo();
-        this.colorCasillas = new Color(128, 128, 128);
+        this.colorCasillas = new Color(68, 68, 68);
         this.colorBordes = new Color(12, 12, 12);
         this.colorCasilla1 = PanelTablero.colorCasilla1;
         this.colorCasilla2 = PanelTablero.colorCasilla2;
         this.colorCasillaMultiplo3 = PanelTablero.colorCasillaMultiplo3;
-        this.colorPuntajeActual = new Color(199, 12, 122);
+        this.colorPuntajeActual = new Color(222, 2, 192);
+        this.ColorMejorPuntaje = new Color(19, 198, 12);
+        
         
         crearPanelInformacion();
     }
@@ -64,15 +66,13 @@ public class PanelInformacion {
         
         this.lblMejorPuntaje = new JLabel("0", SwingConstants.CENTER);
         this.lblMejorPuntaje.setFont(fuente);
-        this.lblMejorPuntaje.setForeground(Color.WHITE);
+        this.lblMejorPuntaje.setForeground(ColorMejorPuntaje);
         this.panelMejorPuntaje.add(lblMejorPuntaje);
         this.panelPrincipal.add(panelMejorPuntaje);
         
         // 3. Próxima ficha
         this.panelProximaFicha.setBounds(180, 0, 60, 44);
-        this.panelProximaFicha.setBackground(colorCasillas);
         this.panelProximaFicha.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
-        
         this.lblProximaFicha = new JLabel("", SwingConstants.CENTER);
         this.panelProximaFicha.add(lblProximaFicha);
         this.panelPrincipal.add(panelProximaFicha);

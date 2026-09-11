@@ -16,40 +16,45 @@ public class Presenter {
     private Tablero tablero;
     private Puntaje puntaje;
     private VistaPrincipal vista;
+    
+    private static final int FILAS = 4;
+    private static final int COLUMNAS = 4;
 
     public Presenter(Tablero tablero, Puntaje puntaje, VistaPrincipal vista) {
+    	
         this.tablero = tablero;
         this.puntaje = puntaje;
         this.vista = vista;
-        
-        configurarEventos();
         iniciarJuego();
     }
 
     private void configurarEventos() {
-        // Asignar escuchadores a los botones en PanelBotones
+    	
+        // Agrega los eventos a los 5 botones del juego
         vista.getPanelBotones().getBtnArriba().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		procesarMovimiento(vista.getPanelBotones().getBtnArriba());
         	}
         });
+        
         vista.getPanelBotones().getBtnAbajo().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		procesarMovimiento(vista.getPanelBotones().getBtnAbajo());
         	}
         });
+        
         vista.getPanelBotones().getBtnIzquierda().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		procesarMovimiento(vista.getPanelBotones().getBtnIzquierda());
         	}
         });
+        
         vista.getPanelBotones().getBtnDerecha().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		procesarMovimiento(vista.getPanelBotones().getBtnDerecha());
         	}
         });
         
-        // Escuchador para reiniciar el juego
         vista.getPanelBotones().getBtnReiniciar().addActionListener(new ActionListener() {
         	public void actionPerformed(ActionEvent e) {
         		reiniciarJuego();
@@ -59,18 +64,20 @@ public class Presenter {
 
     public void iniciarJuego() {
         actualizarTodaLaVista();
+        configurarEventos();
     }
 
     public void reiniciarJuego() {
+    	
     	tablero.reiniciarTablero(); // Limpia el modelo y genera fichas nuevas
     	actualizarTodaLaVista();    // Refresca puntaje, casillas y proxima ficha en la vista
-    	vista.getFrame().requestFocusInWindow();
-}
+    }
 
     public void procesarMovimiento(JButton boton) {
     	
         if (tablero.esGameOver()) {
             vista.mostrarMensajeEstado("¡Game Over!");
+            reiniciarJuego();
             return;
         }
 
@@ -90,21 +97,23 @@ public class Presenter {
 
             if (tablero.esGameOver()) {
                 vista.mostrarMensajeEstado("¡Game Over!");
+                reiniciarJuego();
+                return;
             }
         }
     }
 
     public void actualizarTodaLaVista() {
     	
-        for (int f = 0; f < 4; f++) {
-            for (int c = 0; c < 4; c++) {
-                vista.actualizarCasilla(f, c, tablero.mostrarValor(f,c));
+        for (int fil = 0; fil < FILAS; fil++) {
+            for (int col = 0; col < COLUMNAS; col++) {
+                vista.actualizarCasilla(fil, col, tablero.mostrarValor(fil ,col));
             }
         }
 
         puntaje.calcularPuntaje(tablero);
         vista.actualizarPuntaje(puntaje.getPuntos());
-
+        vista.actualizarMejorPuntaje(puntaje.cargarMejorPuntaje());
         vista.actualizarSiguienteFicha(tablero.generarSiguienteFicha());
     }
 }

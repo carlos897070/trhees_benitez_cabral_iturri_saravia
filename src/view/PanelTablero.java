@@ -24,7 +24,7 @@ public class PanelTablero {
         this.casillas = new JPanel[4][4];
         this.etiquetas = new JLabel[4][4];
         this.colorPanelFondo = VistaPrincipal.getColorFondo();
-        this.colorCasillas = new Color(128, 128, 128);
+        this.colorCasillas = new Color(100, 100, 100);
         this.colorBordes = new Color(12, 12, 12);
         
         crearTablero();
