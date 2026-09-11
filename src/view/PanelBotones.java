@@ -36,7 +36,7 @@ public class PanelBotones {
         btnArriba.setBackground(colorBotones);
         panel.add(btnArriba);
         
-        btnDerecha = new JButton(" ►");
+        btnDerecha = new JButton("►");
         btnDerecha.setForeground(new Color(0, 0, 0));
         btnDerecha.setFont(new Font("Arial", Font.BOLD, 42));
         btnDerecha.setBounds(200, 62, 90, 52);

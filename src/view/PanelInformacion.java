@@ -9,65 +9,103 @@ import javax.swing.SwingConstants;
 
 public class PanelInformacion {
 
-    private JPanel panel;
-    private Color colorPanelFondo, colorCasillas, colorBordes;
+    private JPanel panelPrincipal;
+    private Color colorPanelFondo, colorCasillas, colorBordes,
+    colorCasilla1, colorCasilla2, colorCasillaMultiplo3, colorPuntajeActual;
+    private static Font fuente = new Font("Arial", Font.BOLD, 18);
 
     // Etiquetas para mostrar la información
     private JLabel lblPuntajeActual;
     private JLabel lblMejorPuntaje;
     private JLabel lblProximaFicha;
+    
+    private JPanel panelProximaFicha;
+    private JPanel panelPuntajeActual;
+    private JPanel panelMejorPuntaje;
 
     public PanelInformacion() {
-        this.panel = new JPanel();
-        this.panel.setLayout(null);
+        this.panelPrincipal = new JPanel();
+        this.panelPrincipal.setLayout(null);
+        
+        this.panelProximaFicha = new JPanel();
+        this.panelPuntajeActual = new JPanel();
+        this.panelMejorPuntaje = new JPanel();
+        
         this.colorPanelFondo = VistaPrincipal.getColorFondo();
         this.colorCasillas = new Color(128, 128, 128);
         this.colorBordes = new Color(12, 12, 12);
+        this.colorCasilla1 = PanelTablero.colorCasilla1;
+        this.colorCasilla2 = PanelTablero.colorCasilla2;
+        this.colorCasillaMultiplo3 = PanelTablero.colorCasillaMultiplo3;
+        this.colorPuntajeActual = new Color(199, 12, 122);
         
         crearPanelInformacion();
     }
     
-    public void crearPanelInformacion() {
-        panel.setBackground(colorPanelFondo);
-        
-        // Font común para las etiquetas
-        Font fuente = new Font("Arial", Font.BOLD, 18);
+    private void crearPanelInformacion() {
+    	
+        this.panelPrincipal.setBackground(colorPanelFondo);
 
         // 1. Puntaje actual
-        JPanel puntajeActual = new JPanel();
-        puntajeActual.setBounds(0, 0, 60, 44);
-        puntajeActual.setBackground(colorCasillas);
-        puntajeActual.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
+        this.panelPuntajeActual.setBounds(0, 0, 60, 44);
+        this.panelPuntajeActual.setBackground(colorCasillas);
+        this.panelPuntajeActual.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
         
-        lblPuntajeActual = new JLabel("0", SwingConstants.CENTER);
-        lblPuntajeActual.setFont(fuente);
-        lblPuntajeActual.setForeground(Color.WHITE);
-        puntajeActual.add(lblPuntajeActual);
-        panel.add(puntajeActual);
+        this.lblPuntajeActual = new JLabel("0", SwingConstants.CENTER);
+        this.lblPuntajeActual.setFont(fuente);
+        this.lblPuntajeActual.setForeground(colorPuntajeActual);
+        this.panelPuntajeActual.add(lblPuntajeActual);
+        this.panelPrincipal.add(panelPuntajeActual);
         
         // 2. Mejor puntaje
-        JPanel mejorPuntaje = new JPanel();
-        mejorPuntaje.setBounds(80, 0, 80, 44);
-        mejorPuntaje.setBackground(colorCasillas);
-        mejorPuntaje.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
+        this.panelMejorPuntaje.setBounds(80, 0, 80, 44);
+        this.panelMejorPuntaje.setBackground(colorCasillas);
+        this.panelMejorPuntaje.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
         
-        lblMejorPuntaje = new JLabel("0", SwingConstants.CENTER);
-        lblMejorPuntaje.setFont(fuente);
-        lblMejorPuntaje.setForeground(Color.WHITE);
-        mejorPuntaje.add(lblMejorPuntaje);
-        panel.add(mejorPuntaje);
+        this.lblMejorPuntaje = new JLabel("0", SwingConstants.CENTER);
+        this.lblMejorPuntaje.setFont(fuente);
+        this.lblMejorPuntaje.setForeground(Color.WHITE);
+        this.panelMejorPuntaje.add(lblMejorPuntaje);
+        this.panelPrincipal.add(panelMejorPuntaje);
         
         // 3. Próxima ficha
-        JPanel proximaFicha = new JPanel();
-        proximaFicha.setBounds(180, 0, 60, 44);
-        proximaFicha.setBackground(colorCasillas);
-        proximaFicha.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
+        this.panelProximaFicha.setBounds(180, 0, 60, 44);
+        this.panelProximaFicha.setBackground(colorCasillas);
+        this.panelProximaFicha.setBorder(BorderFactory.createLineBorder(colorBordes, 3));
         
-        lblProximaFicha = new JLabel("-", SwingConstants.CENTER);
-        lblProximaFicha.setFont(fuente);
-        lblProximaFicha.setForeground(Color.WHITE);
-        proximaFicha.add(lblProximaFicha);
-        panel.add(proximaFicha);
+        this.lblProximaFicha = new JLabel("", SwingConstants.CENTER);
+        this.panelProximaFicha.add(lblProximaFicha);
+        this.panelPrincipal.add(panelProximaFicha);
+        
+    }
+    
+    private void actualizarColorCasillaSiguienteFicha(JLabel label, JPanel panel)
+    {
+    	if(label.getText().isEmpty())
+    	{
+    		panel.setBackground(colorCasillas);
+    		label.setForeground(Color.WHITE);
+    		label.setFont(fuente);
+    		return;
+    	}
+    	
+    	if(label.getText().equals("1")) 
+    		panel.setBackground(colorCasilla1);
+    		label.setForeground(Color.WHITE);
+    		label.setFont(fuente);
+    	
+    	if(label.getText().equals("2"))
+    	{
+    		panel.setBackground(colorCasilla2);
+    		label.setForeground(Color.WHITE);
+    		label.setFont(fuente);
+    	}
+    	if(Integer.parseInt(label.getText())%3 == 0)
+    	{
+    		panel.setBackground(colorCasillaMultiplo3);
+    		label.setForeground(Color.BLACK);
+    		label.setFont(fuente);
+    	}
     }
 
     // Métodos para actualizar los valores desde afuera
@@ -81,9 +119,10 @@ public class PanelInformacion {
 
     public void actualizarSiguienteFicha(int valorFicha) {
         lblProximaFicha.setText(String.valueOf(valorFicha));
+        actualizarColorCasillaSiguienteFicha(lblProximaFicha, panelProximaFicha);
     }
     
     public JPanel getPanelInformacion() {
-        return panel;
+        return panelPrincipal;
     }
 }
