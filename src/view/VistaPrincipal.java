@@ -5,6 +5,7 @@ import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -37,11 +38,23 @@ public class VistaPrincipal {
         frame = new JFrame("Threes");
         frame.setBounds(100, 100, ANCHO, ALTO);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.getContentPane().setBackground(colorFondoInicial);
+        //frame.getContentPane().setBackground(colorFondoInicial);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
         frame.getContentPane().setLayout(null);
         
+       // Creamos un panel contenedor que dibuja la imagen de neón nativamente de fondo
+        javax.swing.JPanel panelFondo = new javax.swing.JPanel() {
+            private java.awt.Image imagen = new javax.swing.ImageIcon(getClass().getResource("/view/fondo_neon.jpg")).getImage();
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                super.paintComponent(g);
+                g.drawImage(imagen, 0, 0, getWidth(), getHeight(), this);
+            }
+        };
+        panelFondo.setLayout(null);
+        frame.setContentPane(panelFondo); // Reemplazamos el contentPane por este panel con fondo
+
         // Se añade el tablero
         frame.getContentPane().add(panelTablero.getPanelTablero());
         panelTablero.getPanelTablero().setBounds(325, 120, 350, 350);
