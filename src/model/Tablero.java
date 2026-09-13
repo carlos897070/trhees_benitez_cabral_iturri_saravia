@@ -17,8 +17,7 @@ public class Tablero {
 	
 	private static Random random = new Random();
 	
-	public Tablero()
-	{
+	public Tablero() {
 		this.tablero = new Ficha[FILAS][COLUMNAS];
 		
 		iniciarTablero();
@@ -32,13 +31,11 @@ public class Tablero {
 	    
 	    int k = 0;
 
-	    while(k < CANTIDAD_FICHAS_INICIALES)
-	    {
+	    while(k < CANTIDAD_FICHAS_INICIALES) {
 	        int filaRandom = random.nextInt(FILAS);
 	        int columnaRandom = random.nextInt(COLUMNAS);
 
-	        if(posicionEstaVacia(filaRandom, columnaRandom))
-	        {
+	        if(posicionEstaVacia(filaRandom, columnaRandom)) {
 	            Ficha fichaRandom = new Ficha();
 
 	            tablero[filaRandom][columnaRandom] = fichaRandom;
@@ -47,12 +44,9 @@ public class Tablero {
 	    }
 	}
 
-	public void imprimir()
-	{
-		for(int fil = 0; fil < tablero.length; fil++)
-		{
-			for(int col = 0; col < tablero[0].length; col ++ )
-			{
+	public void imprimir() {
+		for(int fil = 0; fil < tablero.length; fil++) {
+			for(int col = 0; col < tablero[0].length; col ++ ) {
 				if(col == tablero[0].length -1) {
 					if (tablero[fil][col] != null) System.out.print(tablero[fil][col].getNumero());
 					else System.out.print(0);

@@ -26,9 +26,9 @@ public class Puntaje {
 	
 	private int obtenerPuntajePorFicha(int ficha) {
 		
-		if (ficha < 0) return 0;
+		if (ficha < 3) return 0;
 		
-		return (int) Math.pow(3, (Math.log(ficha / 3) / Math.log(2)) + 1);
+		return (int) Math.pow(3, (Math.log(ficha / 3.0) / Math.log(2)) + 1);
 	}
 	
 	public int cargarMejorPuntaje()
