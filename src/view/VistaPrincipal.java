@@ -2,6 +2,10 @@ package view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -12,15 +16,19 @@ public class VistaPrincipal {
     private static final int ALTO = 700;
     
     private JFrame frame;
-    private static Color colorFondo = new Color(45, 100, 125);
+    private static Color colorFondoInicial = new Color(5, 43, 25);
     private PanelInformacion panelSuperior;
     private PanelTablero panelTablero;
     private PanelBotones panelBotones;
+    private JButton botonTema;
+    private Tema temaActual = Tema.INTERFAZ1;
 
     public VistaPrincipal() {
         this.panelTablero = new PanelTablero();
         this.panelSuperior = new PanelInformacion();
         this.panelBotones = new PanelBotones();
+        this.botonTema = new JButton("Theme");
+        
         initialize();
     }
 
@@ -29,14 +37,14 @@ public class VistaPrincipal {
         frame = new JFrame("Threes");
         frame.setBounds(100, 100, ANCHO, ALTO);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.getContentPane().setBackground(colorFondo);
+        frame.getContentPane().setBackground(colorFondoInicial);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
         frame.getContentPane().setLayout(null);
         
         // Se añade el tablero
-        frame.getContentPane().add(panelTablero.getPanel());
-        panelTablero.getPanel().setBounds(325, 120, 350, 350);
+        frame.getContentPane().add(panelTablero.getPanelTablero());
+        panelTablero.getPanelTablero().setBounds(325, 120, 350, 350);
         
         // Se añade el panel superior de información
         frame.getContentPane().add(panelSuperior.getPanelInformacion());
@@ -64,6 +72,15 @@ public class VistaPrincipal {
         labelSiguienteFicha.setForeground(Color.WHITE);
         labelSiguienteFicha.setBounds(560, 28, 46, 14);
         frame.getContentPane().add(labelSiguienteFicha);
+        
+        // Boton individual para seleccionar el tema
+        botonTema.setForeground(new Color(0, 0, 0));
+        botonTema.setFont(new Font("Arial", Font.BOLD, 12));
+        botonTema.setBounds(0, 0, 90, 30);
+        botonTema.setBackground(panelBotones.getColorBotones());
+        frame.getContentPane().add(botonTema);
+        
+        
     }
 
     // --- Métodos delegados para que el Presenter comunique cambios a la Vista ---
@@ -74,6 +91,10 @@ public class VistaPrincipal {
 
     public void actualizarPuntaje(int puntos) {
         panelSuperior.actualizarPuntaje(puntos);
+    }
+    
+    public void actualizarMejorPuntaje(int puntos) {
+        panelSuperior.actualizarMejorPuntaje(puntos);
     }
 
     public void actualizarSiguienteFicha(int ficha) {
@@ -103,6 +124,50 @@ public class VistaPrincipal {
     }
 
     public static Color getColorFondo() {
-        return colorFondo;
+        return colorFondoInicial;
+    }
+    
+    public void cambiarTema() {
+    	
+    	Color colorBotones = panelBotones.getColorBotones();
+    	Color colorFondo = colorFondoInicial;
+    	temaActual = temaActual.cambiarEstado();
+    	
+    	if(temaActual == Tema.INTERFAZ1)
+    	{
+    		colorFondo = colorFondoInicial;
+    		colorBotones = panelBotones.getColorBotones();
+    	}
+    	
+    	if(temaActual == Tema.INTERFAZ2)
+    	{
+    		colorFondo = new Color(10, 15, 30);
+    		colorBotones = new Color(180, 0, 255);
+    	}
+    	
+    	if(temaActual == Tema.INTERFAZ3)
+    	{
+    		colorFondo = new Color(20,75, 80);
+    		colorBotones = new Color(245, 230, 175);
+    	}
+    	if(temaActual == Tema.INTERFAZ4)
+    	{
+    		colorFondo = new Color(105, 55, 30);
+    		colorBotones = new Color(190, 125, 65);
+    	}
+    	
+    	frame.getContentPane().setBackground(colorFondo);
+        panelBotones.getPanelBotones().setBackground(colorFondo);
+        panelTablero.getPanelTablero().setBackground(colorFondo);
+        panelSuperior.getPanelInformacion().setBackground(colorFondo);
+        panelBotones.cambiarColorBotones(colorBotones);
+        botonTema.setBackground(colorBotones);
+        
+    	
+    }
+    
+    public JButton getBotonTema()
+    {
+    	return botonTema;
     }
 }

@@ -3,6 +3,7 @@ package model;
 public class Puntaje {
 
 	private int puntos;
+	private static int mejorPuntaje = 0;
 	
 	public Puntaje() {
 		
@@ -28,6 +29,14 @@ public class Puntaje {
 		if (ficha < 3) return 0;
 		
 		return (int) Math.pow(3, (Math.log(ficha / 3.0) / Math.log(2)) + 1);
+	}
+	
+	public int cargarMejorPuntaje()
+	{
+		if(this.getPuntos() == 0 || this.getPuntos() > mejorPuntaje)
+			mejorPuntaje = this.getPuntos();
+		
+		return mejorPuntaje;
 	}
 	
 	public void imprimir() {

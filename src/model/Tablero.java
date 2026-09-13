@@ -15,16 +15,20 @@ public class Tablero {
 	private int[] fichaSugerida_1 = new int [2];
 	private int[] fichaSugerida_2 = new int [2];
 	
-	private final Random random = new Random();
+	private static Random random = new Random();
 	
 	public Tablero() {
 		this.tablero = new Ficha[FILAS][COLUMNAS];
+		
 		iniciarTablero();
 		generarSiguienteFicha();
-		esGameOver();
 	}
 	
-	public void iniciarTablero() {
+	
+	
+	public void iniciarTablero()
+	{
+	    
 	    int k = 0;
 
 	    while(k < CANTIDAD_FICHAS_INICIALES) {
@@ -339,8 +343,10 @@ public class Tablero {
     }
 
 	public void reiniciarTablero() {
+		
     this.tablero = new Ficha[FILAS][COLUMNAS];
     iniciarTablero();
     generarSiguienteFicha();
+    
 	}
 }

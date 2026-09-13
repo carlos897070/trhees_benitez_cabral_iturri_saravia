@@ -21,7 +21,7 @@ public class PanelBotones {
         this.panel = new JPanel();
         this.panel.setLayout(null);
         this.colorPanelFondo = VistaPrincipal.getColorFondo();
-        this.colorBotones = new Color(255, 22, 255);
+        this.colorBotones = new Color(255, 85, 95);
         crearPanelBotones();
     }
     
@@ -36,7 +36,7 @@ public class PanelBotones {
         btnArriba.setBackground(colorBotones);
         panel.add(btnArriba);
         
-        btnDerecha = new JButton(" ►");
+        btnDerecha = new JButton("►");
         btnDerecha.setForeground(new Color(0, 0, 0));
         btnDerecha.setFont(new Font("Arial", Font.BOLD, 42));
         btnDerecha.setBounds(200, 62, 90, 52);
@@ -59,6 +59,7 @@ public class PanelBotones {
         
         btnReiniciar = new JButton("New Game");
         btnReiniciar.setFont(new Font("Segoe Print", Font.BOLD, 24));
+        btnReiniciar.setForeground(new Color(0, 0, 0));
         btnReiniciar.setBounds(50, 124, 200, 36);
         btnReiniciar.setBackground(colorBotones);
         panel.add(btnReiniciar);
@@ -67,6 +68,15 @@ public class PanelBotones {
     public JPanel getPanelBotones() {
         return panel;
     }
+    
+    public void cambiarColorBotones(Color color)
+    {
+    	btnArriba.setBackground(color);
+    	btnDerecha.setBackground(color);
+    	btnIzquierda.setBackground(color);
+    	btnAbajo.setBackground(color);
+    	btnReiniciar.setBackground(color);
+    }
 
     // getters para que el Presenter/Vista los pueda escuchar
     public JButton getBtnArriba() { return btnArriba; }
@@ -74,4 +84,8 @@ public class PanelBotones {
     public JButton getBtnIzquierda() { return btnIzquierda; }
     public JButton getBtnAbajo() { return btnAbajo; }
     public JButton getBtnReiniciar() { return btnReiniciar; }
+
+	public Color getColorBotones() {
+		return colorBotones;
+	}
 }
