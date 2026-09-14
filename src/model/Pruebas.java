@@ -39,9 +39,11 @@ public class Pruebas {
         };
         cargarMatriz(tablero, matriz1);
         tablero.imprimir();
+        tablero.actualizarJugadasSugeridas();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque existe una posicion vacia): " + tablero.esGameOver());
         int[] jugada = tablero.obtenerJugadaSugerida();
-        System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
+        if(jugada != null)
+        	System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
         System.out.println();
 
 
@@ -55,6 +57,7 @@ public class Pruebas {
         };
         cargarMatriz(tablero, matriz2);
         tablero.imprimir();
+        tablero.actualizarJugadasSugeridas();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 3 de arriba se combinan): " + tablero.esGameOver());
         jugada = tablero.obtenerJugadaSugerida();
         System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
@@ -71,6 +74,7 @@ public class Pruebas {
         };
         cargarMatriz(tablero, matriz3);
         tablero.imprimir();
+        tablero.actualizarJugadasSugeridas();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 6 de arriba se combinan): " + tablero.esGameOver());
         jugada = tablero.obtenerJugadaSugerida();
         System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
@@ -87,6 +91,7 @@ public class Pruebas {
         };
         cargarMatriz(tablero, matriz4);
         tablero.imprimir();
+        tablero.actualizarJugadasSugeridas();
         System.out.println("¿Es Game Over? (Debe ser FALSE porque los 12 de arriba se combinan): " + tablero.esGameOver());
         jugada = tablero.obtenerJugadaSugerida();
         System.out.println("Jugada Sugerida: (" + jugada[0] + "," + jugada[1] + ") y (" + jugada[2] + "," + jugada[3] + ")");
@@ -103,6 +108,7 @@ public class Pruebas {
         };
         cargarMatriz(tablero, matrizBloqueada);
         tablero.imprimir();
+        tablero.actualizarJugadasSugeridas();
         System.out.println("¿Es Game Over? (Debe ser TRUE porque no hay espacios y los 2 no se juntan): " + tablero.esGameOver());
         
         

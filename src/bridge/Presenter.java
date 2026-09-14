@@ -1,12 +1,10 @@
 package bridge;
 
-import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.KeyAdapter;
-import java.awt.event.KeyEvent;
 
 import javax.swing.JButton;
+import javax.swing.Timer;
 
 import model.Puntaje;
 import model.Tablero;
@@ -17,6 +15,8 @@ public class Presenter {
     private Tablero tablero;
     private Puntaje puntaje;
     private VistaPrincipal vista;
+    private Timer tiempo;
+    private int segundos, contadorJugadaSugerida;
     
     private static final int FILAS = 4;
     private static final int COLUMNAS = 4;
@@ -26,10 +26,46 @@ public class Presenter {
         this.tablero = tablero;
         this.puntaje = puntaje;
         this.vista = vista;
+        
         iniciarJuego();
+        iniciarTiempo();
     }
+    
+    private void iniciarTiempo()
+    {
+    	int delay = 1000; //milliseg
+    	
+    	ActionListener correrSegundos = new ActionListener() {
+    	      public void actionPerformed(ActionEvent evt) {
+    	    	  
+    	    	  segundos++;
+    	    	  contadorJugadaSugerida++;
+    	          
+    	          vista.actualizarTiempo(segundos);
+    	          
+    	          if(contadorJugadaSugerida == 10)
+    	          {
+    	        	  sugerirJugada();
+    	        	  contadorJugadaSugerida = 0;
+    	          }
+    	      }
+    	  };
+    	tiempo = new Timer(delay, correrSegundos);
+    	tiempo.start();
+    }
+    
 
-    private void configurarEventos() {
+    private void sugerirJugada() {
+		
+    	int[] coordenadasJugadaSugerida = tablero.obtenerJugadaSugerida();
+    	
+    	if(coordenadasJugadaSugerida == null) return;
+    	
+    	vista.activarJugadaSugerida(coordenadasJugadaSugerida);
+		
+	}
+
+	private void configurarEventos() {
     	
         // Agrega los eventos a los 5 botones del juego
         vista.getPanelBotones().getBtnArriba().addActionListener(new ActionListener() {
@@ -78,6 +114,8 @@ public class Presenter {
     	
     	tablero.reiniciarTablero(); // Limpia el modelo y genera fichas nuevas
     	actualizarTodaLaVista();    // Refresca puntaje, casillas y proxima ficha en la vista
+    	this.segundos = 0;
+    	this.contadorJugadaSugerida = 0;
     }
 
     public void procesarMovimiento(JButton boton) {
@@ -101,6 +139,7 @@ public class Presenter {
 
         if (seMovio) {
             actualizarTodaLaVista();
+            contadorJugadaSugerida = 0;
 
             if (tablero.esGameOver()) {
                 vista.mostrarMensajeEstado("¡Game Over!");
@@ -117,7 +156,7 @@ public class Presenter {
                 vista.actualizarCasilla(fil, col, tablero.mostrarValor(fil ,col));
             }
         }
-
+        
         puntaje.calcularPuntaje(tablero);
         vista.actualizarPuntaje(puntaje.getPuntos());
         vista.actualizarMejorPuntaje(puntaje.cargarMejorPuntaje());

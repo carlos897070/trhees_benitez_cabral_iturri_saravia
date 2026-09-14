@@ -19,7 +19,7 @@ public class Ficha {
 	
 	public boolean sePuedeCombinarCon(Ficha ficha) {
 		
-		if (ficha == null) return false;
+		if (this == null || ficha == null) return false;
     	
     	return (this.numero == 1 && ficha.esIgual(2))
     			|| (this.numero == 2 && ficha.esIgual(1))

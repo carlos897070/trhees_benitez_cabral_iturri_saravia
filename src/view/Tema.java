@@ -7,7 +7,7 @@ public enum Tema {
 	INTERFAZ3,
 	INTERFAZ4;
 	
-	public Tema cambiarEstado()
+	public Tema cambiarEstadoTema()
 	{
 	    if(this == INTERFAZ1)
 	        return INTERFAZ2;

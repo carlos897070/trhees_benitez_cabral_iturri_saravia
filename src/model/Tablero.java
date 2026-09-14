@@ -1,5 +1,7 @@
 package model;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 public class Tablero {
@@ -12,20 +14,22 @@ public class Tablero {
 	private Ficha[][] tablero;
 	private Ficha siguienteFicha;
 	
-	private int[] fichaSugerida_1 = new int [2];
-	private int[] fichaSugerida_2 = new int [2];
+	// Controla la siguiente jugada sugerida que se debe mostrar
+	private int nroJugadaSugerida = 0;
+	
+	private Map<Integer,int[]> jugadasSugeridas;
 	
 	private static Random random = new Random();
 	
 	public Tablero()
 	{
 		this.tablero = new Ficha[FILAS][COLUMNAS];
+		this.jugadasSugeridas = new HashMap<>();
 		
 		iniciarTablero();
 		generarSiguienteFicha();
+		guardarJugadasSugeridas();
 	}
-	
-	
 	
 	public void iniciarTablero()
 	{
@@ -173,9 +177,10 @@ public class Tablero {
 	    if(seMovio)
 	    {
 	    	Ficha[] columna = obtenerColumna(0);
-			guardarFicha(columna);
+			guardarSiguienteFicha(columna);
 			guardarColumna(0, columna);
 	    	generarSiguienteFicha();
+	    	actualizarJugadasSugeridas();
 	    }
 	    
 	    return seMovio;
@@ -193,9 +198,10 @@ public class Tablero {
 	    if(seMovio)
 	    {
 	    	Ficha[] columna = obtenerColumna(getTamanioTablero() - 1);
-			guardarFicha(columna);
+			guardarSiguienteFicha(columna);
 			guardarColumna(getTamanioTablero() - 1, columna);
 	    	generarSiguienteFicha();
+	    	actualizarJugadasSugeridas();
 	    }
 	    
 	    return seMovio;
@@ -215,9 +221,10 @@ public class Tablero {
 		if(seMovio)
 	    {
 	    	Ficha[] fila = obtenerFila(0);
-			guardarFicha(fila);
+			guardarSiguienteFicha(fila);
 			guardarFila(0, fila);
 	    	generarSiguienteFicha();
+	    	actualizarJugadasSugeridas();
 	    }
 		
 		return seMovio;
@@ -237,10 +244,10 @@ public class Tablero {
 		if(seMovio)
 	    {
 	    	Ficha[] fila = obtenerFila(getTamanioTablero() - 1);
-			guardarFicha(fila);
+			guardarSiguienteFicha(fila);
 			guardarFila(getTamanioTablero() - 1, fila);
 	    	generarSiguienteFicha();
-	    	
+	    	actualizarJugadasSugeridas();
 	    }
 		
 		return seMovio;
@@ -261,91 +268,109 @@ public class Tablero {
 	}
 	
 	public int generarSiguienteFicha() {
-    this.siguienteFicha = new Ficha();
-    return this.siguienteFicha.getNumero();
+		
+		this.siguienteFicha = new Ficha();
+		return this.siguienteFicha.getNumero();
 }
 	
-	private void guardarFicha(Ficha[] arr)
+	private void guardarSiguienteFicha(Ficha[] arr)
 	{
-		boolean seGuardo = true;
+		boolean estaLleno = true;
 		
 		for(int pos = 0; pos < arr.length; pos++)
 		{
-			seGuardo = seGuardo && arr[pos] != null;
+			estaLleno = estaLleno && arr[pos] != null;
 		}
 		
-		while(!seGuardo)
+		while(!estaLleno)
 		{
 			int posicionRandom = random.nextInt(arr.length);
 			
 			if(arr[posicionRandom] == null)
 			{
 				arr[posicionRandom] = this.siguienteFicha;
-				seGuardo = true;
+				estaLleno = true;
 			}
 		}
 	}
 
-	// Determina si el juego ha terminado. @return true si el tablero esta lleno y no hay movimientos posibles.
+	// Determina si el juego ha terminado. Si no hay jugada sugeria o no hay espacios es game over
     public boolean esGameOver() {
     	
-		//verifico movimientos posibles horizontales y verticales
+    	if (jugadasSugeridas.size() > 0) return false;
+    	
         for (int i = 0; i < FILAS; i++) {
             for (int j = 0; j < COLUMNAS; j++) {
             	
                 Ficha actual = tablero[i][j];
                 
-                if (actual != null) {
-                	//Aca verifico el vecino de la derechinha
-    				if (j + 1 < COLUMNAS && actual.sePuedeCombinarCon(tablero[i][j + 1])) {
-    					
-    					guardarJugadaSugerida(i, j, i, j+1);
-                        return false;
-                    }
-
-    				//Aca verifico el vecino de abajo
-                    if (i + 1 < FILAS && actual.sePuedeCombinarCon(tablero[i + 1][j])) {
-                    	
-                    	guardarJugadaSugerida(i, j, i+1, j);
-                        return false;
-                    }
-                }
-            }
-        }
-        
-        // Si no existe una jugada sugerida 
-        guardarJugadaSugerida(-1,-1,-1,-1);
-     
-        for (int i = 0; i < FILAS; i++) {
-            for (int j = 0; j < COLUMNAS; j++) {
-                if (tablero[i][j] == null) {
-                    return false;
-                }
+                if (actual == null) return false;
             }
         }
 
-		//Si no hay ceros ni movimientos posibles, entonces es game over
         return true;
     }
     
-    private void guardarJugadaSugerida(int fila1, int col1, int fila2, int col2) {
+    private void guardarJugadasSugeridas() {
     	
-    	this.fichaSugerida_1[0] = fila1;
-    	this.fichaSugerida_1[1] = col1;
+    	int nroJugada = 0;
     	
-    	this.fichaSugerida_2[0] = fila2;
-    	this.fichaSugerida_2[1] = col2;
+    	for (int fil = 0; fil < FILAS; fil++) {
+            for (int col = 0; col < COLUMNAS; col++) {
+            	
+                Ficha actual = tablero[fil][col];
+                
+                if (actual != null) {
+                	
+                	// Verificar si existen combinaciones horizontales
+    				if (col + 1 < COLUMNAS && actual.sePuedeCombinarCon(tablero[fil][col + 1])) {
+    					
+    					int[] jugadaSugerida = {fil, col, fil, col+1};
+    					this.jugadasSugeridas.put(nroJugada, jugadaSugerida);
+    					nroJugada++;
+                    }
+
+    				// Verificar si existen combinaciones verticales
+                    if (fil + 1 < FILAS && actual.sePuedeCombinarCon(tablero[fil + 1][col])) {
+                    	
+                    	int[] jugadaSugerida = {fil, col, fil + 1, col};
+    					this.jugadasSugeridas.put(nroJugada, jugadaSugerida);
+    					nroJugada++;
+                    }
+                }
+            }
+        }
     }
     
     public int[] obtenerJugadaSugerida() {
-    	int[] jugadaSugerida = new int[4];
     	
-    	jugadaSugerida[0] = this.fichaSugerida_1[0];
-    	jugadaSugerida[1] = this.fichaSugerida_1[1];
-    	jugadaSugerida[2] = this.fichaSugerida_2[0];
-    	jugadaSugerida[3] = this.fichaSugerida_2[1];
+    	if(jugadasSugeridas.isEmpty())
+    	{
+    		return null;
+    	}
+    	
+    	int[] jugadaSugerida;
+    	
+    	if(jugadasSugeridas.get(nroJugadaSugerida) != null)
+    	{
+    		jugadaSugerida = jugadasSugeridas.get(nroJugadaSugerida);
+    		nroJugadaSugerida++;
+    	}else {
+    		
+    		nroJugadaSugerida = 0;
+    		jugadaSugerida = jugadasSugeridas.get(nroJugadaSugerida);
+    		nroJugadaSugerida++;
+    	}
     	
     	return jugadaSugerida;
+    	
+    }
+    
+    public void actualizarJugadasSugeridas()
+    {
+    	nroJugadaSugerida = 0;
+    	this.jugadasSugeridas.clear();
+    	guardarJugadasSugeridas();
     }
 
 	public void reiniciarTablero() {
@@ -353,6 +378,8 @@ public class Tablero {
     this.tablero = new Ficha[FILAS][COLUMNAS];
     iniciarTablero();
     generarSiguienteFicha();
+    actualizarJugadasSugeridas();
+    
     
 	}
 }
