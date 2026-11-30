@@ -89,7 +89,7 @@ Para verificar los escenarios de combinaciones y bloqueo de tablero sin interfaz
 
 ## 👥 Autores
 
-* **Benítez Thomas** *(completar nombre)*[cite: 16]
+* **Benítez Thomas**[cite: 16]
 * **Cabral Leonardo**[cite: 16]
 * **Iturri Carlos**[cite: 16]
 * **Saravia Gabriel**[cite: 16]
