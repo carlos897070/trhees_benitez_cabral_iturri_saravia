@@ -23,9 +23,8 @@ public class Main {
 
 		            // 3. Instanciamos el Presenter (conecta Modelo y Vista)
 		            Presenter presenter = new Presenter(tablero, puntaje, vista);
-
-		            // 4. Mostramos la ventana
-		            vista.getFrame().setVisible(true);
+		            
+		            presenter.iniciarJuego();
 						
 				} catch (Exception e) {
 					e.printStackTrace();

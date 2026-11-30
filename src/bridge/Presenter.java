@@ -26,9 +26,14 @@ public class Presenter {
         this.tablero = tablero;
         this.puntaje = puntaje;
         this.vista = vista;
-        
-        iniciarJuego();
-        iniciarTiempo();
+    }
+    
+    public void iniciarJuego() 
+    {
+    	iniciarTiempo();
+        actualizarTodaLaVista();
+        configurarEventos();
+        vista.getFrame().setVisible(true);    
     }
     
     private void iniciarTiempo()
@@ -103,11 +108,6 @@ public class Presenter {
         		vista.cambiarTema();
         	}
         });
-    }
-
-    public void iniciarJuego() {
-        actualizarTodaLaVista();
-        configurarEventos();
     }
 
     public void reiniciarJuego() {
